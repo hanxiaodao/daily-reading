@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日 ZPD 认知拓展 · Day 6｜为什么 5 个 AI 一起开会投票，结果反而不如 1 个靠谱？</title>
+<style>
+  :root {
+    --paper: #faf7f2; --paper-card: #ffffff; --paper-warm: #f3ede2;
+    --ink: #1f1c18; --ink-soft: #4a453e; --ink-muted: #7a7368;
+    --accent: #245c5a; --accent-soft: #eaf3f2;
+    --ochre: #9a6b2f; --ochre-soft: #fbf4e6;
+    --teal: #245c5a; --teal-soft: #eaf3f2;
+    --crimson: #9e2a2b; --crimson-soft: #f9ebeb;
+    --border: #e5ddd0; --shadow: 0 4px 20px rgba(31, 28, 24, 0.05); --radius: 12px;
+    --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", Georgia, serif;
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); line-height: 1.8; }
+  .hero { background: linear-gradient(135deg, #172a2a 0%, #245c5a 58%, #1a2423 100%); color: #f7f2e9; padding: 40px 24px 34px; border-bottom: 4px solid var(--accent); }
+  .hero-inner { max-width: 900px; margin: 0 auto; }
+  .back-link { color: rgba(247,242,233,0.75); text-decoration: none; font-size: 13px; display: inline-block; margin-bottom: 12px; }
+  .back-link:hover { color: #fff; text-decoration: underline; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .badge { font-size: 12px; padding: 3px 10px; border-radius: 999px; font-weight: 500; }
+  .badge-accent { background: var(--accent); color: #fff; }
+  .badge-outline { border: 1px solid rgba(247,242,233,0.35); color: #e8dfd1; }
+  .hero h1 { font-family: var(--font-serif); font-size: clamp(26px, 4.5vw, 38px); margin: 0 0 10px; letter-spacing: 1.5px; }
+  .hero-sub { color: #d9cfc1; font-size: 15px; margin: 0 0 20px; max-width: 700px; }
+  .hero-thesis { background: rgba(255,255,255,0.08); border-left: 3px solid #d98a4e; padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 15px; color: #fff6ea; }
+  .toc-bar { position: sticky; top: 0; z-index: 20; background: rgba(250, 247, 242, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  .toc-inner { max-width: 900px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .toc-link { white-space: nowrap; text-decoration: none; color: var(--ink-soft); font-size: 13px; padding: 5px 12px; border-radius: 999px; background: var(--paper-warm); }
+  .toc-link:hover { background: var(--accent); color: #fff; }
+  .container { max-width: 900px; margin: 0 auto; padding: 26px 20px 64px; }
+  section.card { background: var(--paper-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; margin-bottom: 22px; box-shadow: var(--shadow); }
+  .section-eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+  h2.section-title { font-family: var(--font-serif); font-size: 22px; margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 17px; margin: 20px 0 10px; }
+  .diagram-box { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 16px 0; overflow-x: auto; }
+  .diagram-caption { text-align: center; font-size: 12.5px; color: var(--ink-muted); margin-top: 8px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0; }
+  .mini-card { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 15px; }
+  .mini-card.crimson { background: var(--crimson-soft); border-color: #ebc9c9; }
+  .mini-card.ochre { background: var(--ochre-soft); border-color: #ebd9b8; }
+  .mini-card.teal { background: var(--teal-soft); border-color: #c5dedc; }
+  .mini-card-title { font-weight: 700; font-size: 14.5px; margin-bottom: 6px; }
+  .mini-card p { margin: 0; font-size: 14px; color: var(--ink-soft); line-height: 1.65; }
+  .original-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: var(--paper-warm); padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 13px; color: var(--ink-soft); }
+  .btn-toggle { background: #fff; border: 1px solid #d4c8b5; color: var(--ink); padding: 5px 12px; border-radius: 6px; font-size: 12.5px; cursor: pointer; font-family: inherit; }
+  .btn-toggle:hover, .btn-toggle.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .original-text { font-family: var(--font-serif); font-size: 16.5px; line-height: 2.0; color: #24201b; }
+  .original-text .doc-meta { text-align: center; color: var(--ink-muted); font-size: 14px; margin-bottom: 14px; }
+  .original-text .editor-note { background: var(--paper-warm); border-left: 3px solid var(--ochre); padding: 10px 14px; font-family: var(--font-sans); font-size: 14px; line-height: 1.7; color: var(--ink-soft); margin: 0 0 20px; border-radius: 0 6px 6px 0; }
+  .original-text h3 { font-family: var(--font-serif); font-size: 19px; color: var(--accent); margin: 26px 0 10px; padding-left: 10px; border-left: 3px solid var(--accent); }
+  .original-text p { margin: 0 0 14px; text-indent: 2em; }
+  .original-text .slogan { text-indent: 0; padding-left: 2em; font-weight: 700; color: var(--accent); margin: 6px 0; }
+  .original-text .sub-head { text-indent: 0; font-weight: 700; margin: 16px 0 6px; }
+  body.highlight-on .hl { background: linear-gradient(transparent 55%, rgba(217, 138, 78, 0.38) 55%); padding: 0 2px; border-radius: 2px; }
+  .footnotes { margin-top: 24px; padding-top: 16px; border-top: 1px dashed var(--border); font-family: var(--font-sans); font-size: 13.5px; line-height: 1.75; color: var(--ink-soft); }
+  .footnotes h4 { margin: 0 0 8px; font-size: 14px; color: var(--ink-muted); }
+  .footnotes p { text-indent: 0; margin: 6px 0; }
+  .quote-pair { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 14px 0; }
+  .quote-orig { background: var(--paper-warm); padding: 12px 16px; font-family: var(--font-serif); font-size: 15.5px; border-bottom: 1px solid var(--border); }
+  .quote-plain { background: #fff; padding: 12px 16px; font-size: 14.5px; color: var(--ink-soft); }
+  .quote-label { display: inline-block; font-family: var(--font-sans); font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 4px; margin-right: 6px; }
+  .lbl-orig { background: var(--accent); color: #fff; }
+  .lbl-plain { background: var(--teal); color: #fff; }
+  table.clean-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 14px 0; }
+  table.clean-table th, table.clean-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+  table.clean-table th { background: var(--paper-warm); font-weight: 700; }
+  .trigger-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; background: var(--paper); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; font-size: 14.5px; }
+  .trigger-tag { flex-shrink: 0; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--accent); color: #fff; margin-top: 2px; }
+  .quiz-card { border: 1px solid var(--border); border-radius: 10px; padding: 15px 18px; margin-bottom: 12px; background: var(--paper); }
+  .quiz-q { font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+  .quiz-ans { display: none; margin-top: 10px; padding: 10px 14px; background: var(--teal-soft); border-left: 3px solid var(--teal); border-radius: 0 6px 6px 0; font-size: 14px; }
+  .quiz-ans.show { display: block; }
+  .sr-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+  .sr-box { border: 1px dashed #cbbca6; border-radius: 8px; padding: 12px 10px; text-align: center; background: var(--paper); cursor: pointer; user-select: none; }
+  .sr-box.done { background: var(--teal-soft); border: 1px solid var(--teal); color: var(--teal); }
+  .sr-day { font-weight: 700; font-size: 15px; }
+  .sr-date { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+  footer { text-align: center; font-size: 12.5px; color: var(--ink-muted); margin-top: 20px; }
+  @media (max-width: 640px) { section.card { padding: 18px 15px; } .sr-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body class="highlight-on">
+<header class="hero">
+  <div class="hero-inner">
+    <a class="back-link" href="./index.html">← 返回 ZPD 认知拓展馆</a>
+    <div class="badge-row">
+      <span class="badge badge-accent">统计决策 × 信息经济学</span>
+      <span class="badge badge-outline">Day 6 · 2026-12-29</span>
+      <span class="badge badge-outline">Condorcet 1785 · Bikhchandani 等 1992</span>
+    </div>
+    <h1>为什么 5 个 AI 一起开会投票，结果反而不如 1 个靠谱？</h1>
+    <p class="hero-sub">拆穿“人多力量大”的隐藏开关：什么时候三个臭皮匠顶个诸葛亮，什么时候一群聪明人齐刷刷撞南墙？</p>
+    <div class="hero-thesis"><strong>一句话核心：</strong>群体智慧从不靠人数多或嗓门大，而靠两个硬开关：单人正确率超过 50% + 彼此独立判断（先盲后聚、异质纠错）。</div>
+  </div>
+</header>
+
+<nav class="toc-bar">
+  <div class="toc-inner">
+    <a class="toc-link" href="#sec-bg">1. 背景与核心冲突</a>
+    <a class="toc-link" href="#sec-map">2. 结构逻辑图谱</a>
+    
+    <a class="toc-link" href="#sec-deep">4. 精读解析</a>
+    <a class="toc-link" href="#sec-work">5. 人生与工作双线映射</a>
+    <a class="toc-link" href="#sec-mem">6. 触发器与自测</a>
+  </div>
+</nav>
+
+<main class="container">
+  <section class="card" style="padding:18px 22px;background:var(--paper-warm);">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+      <div>
+        <strong style="font-size:15px;">🎧 播客朗读（云希主讲 · 云健读核心原理）</strong>
+        <div style="font-size:12.5px;color:var(--ink-muted);">支持在线直接播放；通勤锁屏听建议使用微信收到的 MP3 文件</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn-toggle active" onclick="setSpeed(1.0, this)">1.0x</button>
+        <button class="btn-toggle" onclick="setSpeed(1.25, this)">1.25x</button>
+        <button class="btn-toggle" onclick="setSpeed(1.5, this)">1.5x</button>
+      </div>
+    </div>
+    <audio id="podcast-audio" controls preload="metadata" style="width:100%;height:40px;" src="./audio/2026-12-29-群体智慧与信息级联.mp3">你的浏览器不支持音频播放。</audio>
+  </section>
+
+  <section class="card" id="sec-bg">
+    <div class="section-eyebrow">Section 01 · Context Anchor</div>
+    <h2 class="section-title">背景与核心痛点</h2>
+    <p style="margin-top:0;color:var(--ink-soft);">无论做技术评审、用多 Agent 协作，还是生活里看大众点评挑馆子，人都有一种根深蒂固的直觉——“多拉几个人/几个模型一起讨论投票，总比一个人稳吧？”可现实里经常越开会越离谱：</p>
+    <div class="grid-3"><div class="mini-card crimson"><div class="mini-card-title">多 Agent 翻车现场</div><p>把同一个模型开 5 个会话、喂同一段带倾向的上下文互相看发言，看似 5 票赞成，实则把同一个盲区复印了 5 遍。</p></div>
+<div class="mini-card ochre"><div class="mini-card-title">技术评审会跟风</div><p>前两位资深同事先表态支持方案 A，第三位明明看到隐患，却觉得“前两位更懂”而压掉怀疑跟着举手，全场锁死。</p></div>
+<div class="mini-card teal"><div class="mini-card-title">真正要解的命题</div><p>为什么“公开讨论 + 多数决”经常杀死群体智慧？两百年前的数学定理和 1992 年的信息经济学给出了精确答案。</p></div></div>
+    <div class="diagram-box"><svg viewBox="0 0 820 220" width="100%" height="auto" role="img" aria-label="孔多塞陪审团定理的两把反直觉刀刃"><defs><marker id="a-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#245c5a"/></marker><marker id="a-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#9e2a2b"/></marker></defs><rect x="14" y="62" width="175" height="92" rx="10" fill="#fbf4e6" stroke="#b07d3c" stroke-width="1.6"/><text x="101" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#1f1c18">多数决投票</text><text x="101" y="114" text-anchor="middle" font-size="12" fill="#4a453e">不断增加成员数量 N</text><text x="101" y="135" text-anchor="middle" font-size="11.5" fill="#7a7368">真的越投越准吗？</text><path d="M 189 90 L 258 52" stroke="#245c5a" stroke-width="2" fill="none" marker-end="url(#a-t)"/><rect x="266" y="14" width="255" height="76" rx="10" fill="#eaf3f2" stroke="#245c5a" stroke-width="1.6"/><text x="393" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="#245c5a">开关全开：p &gt; 50% 且彼此独立</text><text x="393" y="62" text-anchor="middle" font-size="12" fill="#4a453e">独立线索互相抵消随机噪声</text><text x="393" y="80" text-anchor="middle" font-size="11.5" fill="#245c5a">异质模型 · 先盲后聚</text><path d="M 521 52 L 580 52" stroke="#245c5a" stroke-width="2" fill="none" marker-end="url(#a-t)"/><rect x="588" y="20" width="216" height="64" rx="10" fill="#245c5a"/><text x="696" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">正确率逼近 100%</text><text x="696" y="68" text-anchor="middle" font-size="12" fill="#d3e7e6">真正的群体智慧生效</text><path d="M 189 126 L 258 164" stroke="#9e2a2b" stroke-width="2" fill="none" marker-end="url(#a-r)"/><rect x="266" y="124" width="255" height="80" rx="10" fill="#f9ebeb" stroke="#9e2a2b" stroke-width="1.6"/><text x="393" y="150" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9e2a2b">任一开关断开：p &lt; 50% 或不独立</text><text x="393" y="172" text-anchor="middle" font-size="12" fill="#4a453e">同源模型复制 5 份 / 先看别人表态</text><text x="393" y="192" text-anchor="middle" font-size="11.5" fill="#9e2a2b">本质 = 把 1 份回声复印 N 遍</text><path d="M 521 164 L 580 164" stroke="#9e2a2b" stroke-width="2" fill="none" marker-end="url(#a-r)"/><rect x="588" y="132" width="216" height="64" rx="10" fill="#f9ebeb" stroke="#9e2a2b" stroke-width="1.8" stroke-dasharray="5 3"/><text x="696" y="159" text-anchor="middle" font-size="14" font-weight="700" fill="#9e2a2b">错误率逼近 100%</text><text x="696" y="180" text-anchor="middle" font-size="12" fill="#4a453e">越投票越自信地撞南墙</text></svg><div class="diagram-caption">图 1：孔多塞陪审团定理——“人数增多”是放大器，放大真相还是放大错误取决于两个开关</div></div>
+  </section>
+
+  <section class="card" id="sec-map">
+    <div class="section-eyebrow">Section 02 · Mental Map (Dual Coding)</div>
+    <h2 class="section-title">一张图记住核心骨架</h2>
+    <p style="margin-top:0;color:var(--ink-soft);">为什么聪明人在一起开会时，“独立性开关”会自动啪地一声关掉？看懂下面这条 1992 年信息级联多米诺骨牌链：</p>
+    <div class="diagram-box"><svg viewBox="0 0 820 205" width="100%" height="auto" role="img" aria-label="信息级联多米诺骨牌链"><defs><marker id="a-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4a453e"/></marker></defs><rect x="12" y="34" width="168" height="118" rx="10" fill="#ffffff" stroke="#b07d3c" stroke-width="1.6"/><text x="96" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6b2f">第 1 人（先手）</text><text x="96" y="84" text-anchor="middle" font-size="12" fill="#1f1c18">碰巧拿到错误线索</text><text x="96" y="105" text-anchor="middle" font-size="12" fill="#4a453e">公开表态：选右店</text><text x="96" y="134" text-anchor="middle" font-size="11.5" fill="#7a7368">（无恶意，纯随机误差）</text><path d="M 180 93 L 214 93" stroke="#4a453e" stroke-width="1.6" marker-end="url(#a-d)"/><rect x="220" y="34" width="172" height="118" rx="10" fill="#ffffff" stroke="#b07d3c" stroke-width="1.6"/><text x="306" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6b2f">第 2 人</text><text x="306" y="84" text-anchor="middle" font-size="12" fill="#1f1c18">碰巧也拿到同向线索</text><text x="306" y="105" text-anchor="middle" font-size="12" fill="#4a453e">公开表态：选右店</text><text x="306" y="134" text-anchor="middle" font-size="11.5" fill="#9e2a2b">⚠ 2:0 拐点已形成</text><path d="M 392 93 L 426 93" stroke="#4a453e" stroke-width="1.6" marker-end="url(#a-d)"/><rect x="432" y="34" width="182" height="118" rx="10" fill="#f9ebeb" stroke="#9e2a2b" stroke-width="1.8"/><text x="523" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#9e2a2b">第 3 人（手握真相！）</text><text x="523" y="84" text-anchor="middle" font-size="12" fill="#1f1c18">私下线索指向左店</text><text x="523" y="105" text-anchor="middle" font-size="12" fill="#4a453e">理性算账：2 票 &gt; 1 票</text><text x="523" y="134" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9e2a2b">压掉自己线索 → 跟选右店</text><path d="M 614 93 L 648 93" stroke="#4a453e" stroke-width="1.6" marker-end="url(#a-d)"/><rect x="654" y="34" width="154" height="118" rx="10" fill="#9e2a2b"/><text x="731" y="62" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">第 4…N 人</text><text x="731" y="88" text-anchor="middle" font-size="12" fill="#fde8e8">新信息贡献 = 0</text><text x="731" y="110" text-anchor="middle" font-size="12" fill="#fde8e8">集体锁死“反向级联”</text><text x="731" y="136" text-anchor="middle" font-size="11.5" fill="#f9c6c6">全员一致，全员翻车</text><text x="410" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#245c5a">破局唯一解法：所有人先背靠背匿名写下独立判断（斩断顺序可见性），最后再统一亮牌汇总！</text></svg><div class="diagram-caption">图 2：信息级联（Information Cascade）——每个人都在理性决策，集体却滑进反向错误锁死</div></div>
+  </section>
+
+  
+
+  <section class="card" id="sec-deep">
+    <div class="section-eyebrow">Section 04 · Deep Interpretation</div>
+    <h2 class="section-title">大白话精读解析</h2>
+    <div class="quote-pair">
+      <div class="quote-orig"><span class="quote-label lbl-orig">原理一</span>孔多塞陪审团定理（Condorcet&#x27;s Jury Theorem）｜法国数学家孔多塞侯爵，1785 年《论多数决概率分析的应用》：面对是非题，若每个独立投票者的正确率 p 大于 50%，人数越多，多数决正确率越逼近 100%；反之若 p 小于 50%，人数越多，错误率越逼近 100%。</div>
+      <div class="quote-plain"><span class="quote-label lbl-plain">人话拆解</span>“人多力量大”不是无条件真理，它只是个概率放大器。更致命的是第二把刀——“彼此独立”才是真正开关。把同一款大模型复制 5 份、喂同一段带倾向的上下文，看似 5 票，实则共享同一套盲区，相当于把一个人的答案复印 5 遍。</div>
+    </div>
+<div class="quote-pair">
+      <div class="quote-orig"><span class="quote-label lbl-orig">原理二</span>信息级联（Information Cascade）｜Bikhchandani, Hirshleifer &amp; Welch（1992，《政治经济学杂志》）及 Anderson &amp; Holt（1997，《美国经济评论》摸球实验）：当人们按顺序公开选择时，后手在理性权衡下会放弃自己的私有线索转而跟随前手，越过拐点后后续表态不再贡献任何新信息。</div>
+      <div class="quote-plain"><span class="quote-label lbl-plain">生活类比</span>你在陌生景区找饭吃，查到左边面馆评分略高，走到门口却见右边坐了三拨人、左边空着。你暗想“前面三拨人肯定懂行情”，于是放下自己的线索走进右边。下一位游客看到四拨人都在右边更直接跟进去——哪怕第一拨人只是碰巧走错门。</div>
+    </div>
+    <h3>真群体智慧 vs 假共识回音室（一眼分清）</h3><table class="clean-table"><thead><tr><th>维度</th><th>真群体智慧（有效纠错）</th><th>信息级联回音室（加速翻车）</th></tr></thead><tbody><tr><td>发言顺序</td><td>先盲后聚：所有人背靠背独立写完再亮牌</td><td>依次公开表态：领导/大拿先定调，后面顺着补</td></tr>
+<tr><td>视角构成</td><td>异质模型 / 相反角色（实现者 vs 找茬破坏者）</td><td>同源模型复印 5 份 / 同一圈层同质背景</td></tr>
+<tr><td>信息增量</td><td>每一票都贡献独立的新线索，抵消随机噪声</td><td>拐点之后信息增量为 0，只是回声不断放大</td></tr>
+<tr><td>典型结果</td><td>暴露盲区、精准拦截隐藏缺陷</td><td>全场一致高票通过，上线后集体撞南墙</td></tr></tbody></table>
+    <h3>参考来源（已联网核实）</h3><ol style="font-size:14px;color:var(--ink-soft);padding-left:20px;"><li><a href="https://plato.stanford.edu/entries/jury-theorems/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Franz Dietrich &amp; Kai Spiekermann, Jury Theorems (Stanford Encyclopedia of Philosophy)</a></li>
+<li><a href="https://doi.org/10.1086/261849" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Sushil Bikhchandani, David Hirshleifer &amp; Ivo Welch, A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades (JPE, 1992)</a></li>
+<li><a href="https://www.jstor.org/stable/2951328" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Lisa R. Anderson &amp; Charles A. Holt, Information Cascades in the Laboratory (AER, 1997)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Information_cascade" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Information Cascade — Wikipedia</a></li></ol>
+  </section>
+
+  <section class="card" id="sec-work">
+    <div class="section-eyebrow">Section 05 · Life &amp; Work Transfer</div>
+    <h2 class="section-title">人生方法论 × 工作实战双线映射</h2>
+    <h3>一、人生方法论（格局、情绪关系与自我迭代）</h3>
+    <div class="grid-3"><div class="mini-card ochre"><div class="mini-card-title">1. 远离消费与投资里的“排队陷阱”</div><p>网红店排长队、热门基金/学区房大家都在抢，很多时候只是信息级联——后面的人根本没做功课，全在赌“前面的人比我懂”。越热闹的地方，越要先核查一手事实。</p></div>
+<div class="mini-card ochre"><div class="mini-card-title">2. 重大决定先独立写下判断再问别人</div><p>遇到职业转型、买房或孩子教育分歧，先自己把利弊写到纸上，再去问 3 个互不认识的过来人（不先透露你的倾向），才能拿到真正的独立样本。</p></div>
+<div class="mini-card ochre"><div class="mini-card-title">3. 警惕家庭与朋友圈的“同质回音室”</div><p>如果帮你出主意的 5 个人背景、年龄、焦虑点全一模一样，他们给的不是 5 份参考，而是 1 份回声。刻意保留 1–2 个唱反调的异质视角，极其保命。</p></div></div>
+    <h3>二、工作、工程与 AI 协作</h3>
+    <div class="grid-3"><div class="mini-card"><div class="mini-card-title">1. 多 Bot 物理隔离与静态盲审</div><p>为什么给「老开发了」设静态盲审、让「老测试了」做物理隔离黑盒对抗验收？底层就是在斩断信息级联——绝不让验收者先看作者辩解，强行把独立性开关合上。</p></div>
+<div class="mini-card"><div class="mini-card-title">2. 多模型异质校验，而非同源凑数</div><p>在网关（如 ohmygw）做交叉校验时，拿同一个模型跑三遍收益极低；用不同底座模型 + 相反视角（构建者 vs 破坏者）做双盲核对，才能让错误彼此不相关。</p></div>
+<div class="mini-card"><div class="mini-card-title">3. 技术评审会：匿名先交再讨论</div><p>开架构或方案评审会前，发中立背景材料而非带强烈倾向的拉票稿，让参会者会前独立写下最大风险点，再集中碰撞，立刻消灭“领导先发言、全员点头”的假共识。</p></div></div>
+  </section>
+
+  <section class="card" id="sec-mem">
+    <div class="section-eyebrow">Section 06 · Memory Encoding &amp; Active Recall</div>
+    <h2 class="section-title">防止遗忘：情境触发器 + 主动回忆自测</h2>
+    <h3>一、If-Then 实战触发器</h3>
+    <div class="trigger-item"><span class="trigger-tag">触发 1</span><div><strong>当你看到一个方案/热点“全场一致赞成、没人反对”时 →</strong> 立刻拉响信息级联警报：问一句“大家是独立得出这个结论的，还是顺着第一个发言人跟风的？”</div></div>
+<div class="trigger-item"><span class="trigger-tag">触发 2</span><div><strong>当你要拉多个模型或同事做评审/给建议时 →</strong> 严格执行“先盲后聚”——隐藏你的倾向和前手结论，让各方背靠背独立交卷后再汇总。</div></div>
+<div class="trigger-item"><span class="trigger-tag">触发 3</span><div><strong>当你发现自己因为“别人都在选 B”而想压掉手里的反面证据时 →</strong> 停一秒！你正站在摸球实验第 3 人的拐点上，务必把你的私有线索大声摆上桌面。</div></div>
+    <h3>二、主动回忆自测（先在脑子里答，再点揭晓）</h3>
+    <div class="quiz-card">
+      <div class="quiz-q">Q1：（判断）根据孔多塞陪审团定理，只要不断增加参与投票的成员数量，少数服从多数的正确率就一定会越来越接近 100%。对还是错？</div>
+      <button class="btn-toggle" onclick="toggleAns('a1', this)">揭晓答案</button>
+      <div class="quiz-ans" id="a1">错。漏掉了两个硬前提：单人平均正确率必须大于 50%，且彼此判断必须相互独立。一旦单人低于 50% 或共享同一套偏见，人越多反而越快把错误锁死成 100%。</div>
+    </div>
+<div class="quiz-card">
+      <div class="quiz-q">Q2：（单选）技术评审会上，前两位资深同事先表态支持方案 A，第三位同事其实发现了方案 A 的隐患，但觉得前两位更懂于是也投了赞成，随后全场一致通过。这最精准地对应哪个机制？ A. 偏差正常化  B. 信息级联  C. 自动化偏见</div>
+      <button class="btn-toggle" onclick="toggleAns('a2', this)">揭晓答案</button>
+      <div class="quiz-ans" id="a2">B. 信息级联。后手看到前手公开选择后，理性压掉自己的私有线索选择跟风，导致后续表态不再贡献新信息。</div>
+    </div>
+<div class="quiz-card">
+      <div class="quiz-q">Q3：（一句话）想让多 Agent 交叉评审真正发挥“群体智慧”而不是变成回音室，最关键要先守住哪一个前提条件？</div>
+      <button class="btn-toggle" onclick="toggleAns('a3', this)">揭晓答案</button>
+      <div class="quiz-ans" id="a3">判断独立性（先盲后聚 / 独立隔离），再叠加异质模型或相反视角，让错误彼此不相关。</div>
+    </div>
+    <h3>三、间隔重复回看打卡</h3>
+    <div class="sr-grid"><div class="sr-box" data-key="d1" onclick="toggleSR(this)"><div class="sr-day">第 1 天</div><div class="sr-date">12-30 · 复述骨架</div></div>
+<div class="sr-box" data-key="d3" onclick="toggleSR(this)"><div class="sr-day">第 3 天</div><div class="sr-date">01-01 · 默答自测</div></div>
+<div class="sr-box" data-key="d7" onclick="toggleSR(this)"><div class="sr-day">第 7 天</div><div class="sr-date">01-05 · 对照实战</div></div>
+<div class="sr-box" data-key="d21" onclick="toggleSR(this)"><div class="sr-day">第 21 天</div><div class="sr-date">01-19 · 长期固化</div></div></div>
+  </section>
+
+  <footer>每日 ZPD 认知拓展 · Day 6｜为什么 5 个 AI 一起开会投票，结果反而不如 1 个靠谱？ ｜ Daily Reading Archive</footer>
+</main>
+
+<script>
+  function setSpeed(rate, btn) {
+    const audio = document.getElementById('podcast-audio');
+    if (audio) audio.playbackRate = rate;
+    btn.parentElement.querySelectorAll('.btn-toggle').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  function toggleHighlight() {
+    document.body.classList.toggle('highlight-on');
+    const on = document.body.classList.contains('highlight-on');
+    const btn = document.getElementById('btn-hl');
+    if (btn) { btn.textContent = on ? '金句高亮：开' : '金句高亮：关'; btn.classList.toggle('active', on); }
+  }
+  function toggleFootnotes() {
+    const el = document.getElementById('footnotes-block');
+    if (!el) return;
+    const hidden = el.style.display === 'none';
+    el.style.display = hidden ? 'block' : 'none';
+    const btn = document.getElementById('btn-fn');
+    if (btn) { btn.textContent = hidden ? '原注：展开' : '原注：收起'; btn.classList.toggle('active', !hidden); }
+  }
+  function toggleAns(id, btn) {
+    const el = document.getElementById(id);
+    const shown = el.classList.toggle('show');
+    btn.textContent = shown ? '收起答案' : '揭晓答案';
+    btn.classList.toggle('active', shown);
+  }
+  function toggleSR(el) {
+    el.classList.toggle('done');
+    try { localStorage.setItem('zpd-day6-' + el.dataset.key, el.classList.contains('done') ? '1' : '0'); } catch (e) {}
+  }
+  (function() {
+    document.querySelectorAll('.sr-box').forEach(el => {
+      try { if (localStorage.getItem('zpd-day6-' + el.dataset.key) === '1') el.classList.add('done'); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>
