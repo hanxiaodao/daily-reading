@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日毛选精读 · Day 1｜《反对本本主义》</title>
+<style>
+  :root {
+    --paper: #faf7f2;
+    --paper-card: #ffffff;
+    --paper-warm: #f3ede2;
+    --ink: #1f1c18;
+    --ink-soft: #4a453e;
+    --ink-muted: #7a7368;
+    --crimson: #9e2a2b;
+    --crimson-soft: #f9ebeb;
+    --ochre: #9a6b2f;
+    --ochre-soft: #fbf4e6;
+    --teal: #245c5a;
+    --teal-soft: #eaf3f2;
+    --border: #e5ddd0;
+    --shadow: 0 4px 20px rgba(31, 28, 24, 0.05);
+    --radius: 12px;
+    --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", Georgia, serif;
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top Hero */
+  .hero {
+    background: linear-gradient(135deg, #2b1d1b 0%, #3d2220 55%, #231b19 100%);
+    color: #f7f2e9;
+    padding: 44px 24px 36px;
+    border-bottom: 4px solid var(--crimson);
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .badge {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+  .badge-red { background: var(--crimson); color: #fff; }
+  .badge-outline { border: 1px solid rgba(247,242,233,0.35); color: #e8dfd1; }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(28px, 4.5vw, 40px);
+    margin: 0 0 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+  }
+  .hero-sub {
+    color: #d9cfc1;
+    font-size: 15px;
+    margin: 0 0 22px;
+    max-width: 680px;
+  }
+  .hero-thesis {
+    background: rgba(255,255,255,0.07);
+    border-left: 3px solid #d98a4e;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    color: #fff6ea;
+  }
+
+  /* Sticky TOC */
+  .toc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(250, 247, 242, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .toc-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-link {
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--paper-warm);
+    transition: all 0.15s ease;
+  }
+  .toc-link:hover {
+    background: var(--crimson);
+    color: #fff;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+  section.card {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .section-eyebrow {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--crimson);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  h2.section-title {
+    font-family: var(--font-serif);
+    font-size: 23px;
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink);
+  }
+  h3 {
+    font-size: 17px;
+    margin: 22px 0 10px;
+    color: var(--ink);
+  }
+
+  /* Visual Diagrams */
+  .diagram-box {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 18px 0;
+    overflow-x: auto;
+  }
+  .diagram-caption {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-top: 8px;
+  }
+
+  /* Grid Cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 14px 0;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 14px 0;
+  }
+  .mini-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .mini-card.crimson { background: var(--crimson-soft); border-color: #ebc9c9; }
+  .mini-card.ochre { background: var(--ochre-soft); border-color: #ebd9b8; }
+  .mini-card.teal { background: var(--teal-soft); border-color: #c5dedc; }
+  .mini-card-title {
+    font-weight: 700;
+    font-size: 14.5px;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .mini-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+
+  /* Original Text Styling */
+  .original-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: var(--paper-warm);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .btn-toggle {
+    background: #fff;
+    border: 1px solid #d4c8b5;
+    color: var(--ink);
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .btn-toggle:hover, .btn-toggle.active {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: #fff;
+  }
+  .original-text {
+    font-family: var(--font-serif);
+    font-size: 16.5px;
+    line-height: 2.0;
+    color: #24201b;
+    padding: 6px 4px;
+  }
+  .original-text .doc-meta {
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .original-text .editor-note {
+    background: var(--paper-warm);
+    border-left: 3px solid var(--ochre);
+    padding: 10px 14px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin: 0 0 22px;
+    border-radius: 0 6px 6px 0;
+  }
+  .original-text h3 {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    color: var(--crimson);
+    margin: 28px 0 12px;
+    padding-left: 10px;
+    border-left: 3px solid var(--crimson);
+  }
+  .original-text p {
+    margin: 0 0 14px;
+    text-indent: 2em;
+  }
+  .original-text p.no-indent {
+    text-indent: 0;
+    padding-left: 2em;
+  }
+  .original-text .slogan {
+    text-indent: 0;
+    padding-left: 2em;
+    font-weight: 700;
+    color: var(--crimson);
+    margin: 6px 0;
+  }
+  .original-text .class-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 16px 2em;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+  }
+  .original-text .class-chip {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 6px;
+    color: var(--ink);
+  }
+  .original-text .sub-head {
+    text-indent: 0;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 18px 0 6px;
+  }
+  .hl {
+    transition: background 0.2s ease;
+  }
+  body.highlight-on .hl {
+    background: linear-gradient(transparent 55%, rgba(217, 138, 78, 0.38) 55%);
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  .footnotes {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--border);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+  }
+  .footnotes h4 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+  .footnotes p {
+    text-indent: 0;
+    margin: 6px 0;
+  }
+
+  /* Quote Translation Blocks */
+  .quote-pair {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 14px 0;
+  }
+  .quote-orig {
+    background: var(--paper-warm);
+    padding: 12px 16px;
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    color: var(--ink);
+    border-bottom: 1px solid var(--border);
+  }
+  .quote-plain {
+    background: #fff;
+    padding: 12px 16px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  .quote-label {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 4px;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+  .lbl-orig { background: var(--crimson); color: #fff; }
+  .lbl-plain { background: var(--teal); color: #fff; }
+
+  /* Seven Methods Table */
+  table.clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 14px 0;
+  }
+  table.clean-table th, table.clean-table td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.clean-table th {
+    background: var(--paper-warm);
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* If-Then Triggers */
+  .trigger-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 14.5px;
+  }
+  .trigger-tag {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--crimson);
+    color: #fff;
+    margin-top: 2px;
+  }
+
+  /* Interactive Flashcards */
+  .quiz-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    background: var(--paper);
+  }
+  .quiz-q {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .quiz-ans {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: var(--teal-soft);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 6px 6px 0;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .quiz-ans.show { display: block; }
+
+  /* Spaced Repetition Bar */
+  .sr-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .sr-box {
+    border: 1px dashed #cbbca6;
+    border-radius: 8px;
+    padding: 12px 10px;
+    text-align: center;
+    background: var(--paper);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+  .sr-box.done {
+    background: var(--teal-soft);
+    border: 1px solid var(--teal);
+    color: var(--teal);
+  }
+  .sr-day { font-weight: 700; font-size: 15px; }
+  .sr-date { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+  footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-top: 20px;
+  }
+
+  @media (max-width: 640px) {
+    section.card { padding: 20px 16px; }
+    .sr-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body class="highlight-on">
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="badge-row">
+      <span class="badge badge-red">官方第一卷 · 核心方法论</span>
+      <span class="badge badge-outline">Day 1 · 2026-12-29</span>
+      <span class="badge badge-outline">写于 1930 年 5 月 · 江西寻乌</span>
+    </div>
+    <h1>《反对本本主义》</h1>
+    <p class="hero-sub">毛选实事求是思想路线的第一块基石——写给所有容易陷入“背教条、拍脑袋、看二手汇报”的实干者。</p>
+    <div class="hero-thesis">
+      <strong>一句话刻进骨子里：</strong>一切结论产生于调查情况的末尾，而不是在它的先头；调查就像“十月怀胎”，解决问题就像“一朝分娩”。
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar">
+  <div class="toc-inner">
+    <a class="toc-link" href="#sec-bg">1. 历史背景与死结</a>
+    <a class="toc-link" href="#sec-map">2. 全文逻辑图谱</a>
+    <a class="toc-link" href="#sec-orig">3. 原始正文（完整无删节）</a>
+    <a class="toc-link" href="#sec-deep">4. 精读解析与调查七法</a>
+    <a class="toc-link" href="#sec-work">5. 人生与工作双线映射</a>
+    <a class="toc-link" href="#sec-mem">6. 记忆触发器与自测</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- 0. 本地播客播放器 -->
+  <section class="card" style="padding:18px 22px;background:var(--paper-warm);">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+      <div>
+        <strong style="font-size:15px;color:var(--ink);">🎧 双音色播客朗读（云健读原文 · 云希讲精读）</strong>
+        <div style="font-size:12.5px;color:var(--ink-muted);">本地打开可直接播放；通勤锁屏听建议使用微信收到的 MP3 文件</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn-toggle active" onclick="setSpeed(1.0, this)">1.0x</button>
+        <button class="btn-toggle" onclick="setSpeed(1.25, this)">1.25x</button>
+        <button class="btn-toggle" onclick="setSpeed(1.5, this)">1.5x</button>
+      </div>
+    </div>
+    <audio id="podcast-audio" controls preload="metadata" style="width:100%;height:40px;" src="./audio/2026-12-29-反对本本主义.mp3">
+      你的浏览器不支持音频播放。
+    </audio>
+  </section>
+
+  <!-- 1. 背景总结 -->
+  <section class="card" id="sec-bg">
+    <div class="section-eyebrow">Section 01 · Context Anchor</div>
+    <h2 class="section-title">历史背景：1930 年 5 月到底卡在了什么死结上？</h2>
+    <p style="margin-top:0;color:var(--ink-soft);">记住一篇文章最快的方式，不是背结论，而是先看清<strong>作者提笔时面前那场要命的危机</strong>：</p>
+
+    <div class="grid-3">
+      <div class="mini-card ochre">
+        <div class="mini-card-title">时空剧变：身子已下山</div>
+        <p>1929 年初红四军离开井冈山（山头），转战赣南、闽西（平地）。工作对象从单纯农村扩展到城镇、商业与复杂阶级关系，旧经验瞬间不够用。</p>
+      </div>
+      <div class="mini-card crimson">
+        <div class="mini-card-title">党内病灶：开口拿本本</div>
+        <p>部分同志和巡视员一遇分歧就搬“六大决议”“上级文件”“苏联经验”，不看当地实际，看到一点皮毛就指手画脚，导致策略严重水土不服。</p>
+      </div>
+      <div class="mini-card teal">
+        <div class="mini-card-title">破局行动：寻乌大调查</div>
+        <p>1930 年 5 月，毛泽东在江西寻乌花十几天亲自开调查会，把一个县城的杂货、布匹、药材、土地与各阶层摸了个底朝天，顺势写下此文。</p>
+      </div>
+    </div>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 820 210" width="100%" height="auto" role="img" aria-label="1930年历史冲突与破局图">
+        <defs>
+          <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#9e2a2b"/>
+          </marker>
+          <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#245c5a"/>
+          </marker>
+        </defs>
+        <!-- Left: Reality Shift -->
+        <rect x="14" y="55" width="185" height="96" rx="10" fill="#fbf4e6" stroke="#b07d3c" stroke-width="1.5"/>
+        <text x="106" y="83" text-anchor="middle" font-size="14" font-weight="700" fill="#1f1c18">新战场（1930.05）</text>
+        <text x="106" y="106" text-anchor="middle" font-size="12.5" fill="#4a453e">井冈山 → 赣南/闽西平地</text>
+        <text x="106" y="128" text-anchor="middle" font-size="12" fill="#7a7368">农村 + 城镇商业交错</text>
+
+        <!-- Upper Branch: Dogmatism (Failure) -->
+        <path d="M 199 84 L 265 48" stroke="#9e2a2b" stroke-width="2" fill="none" marker-end="url(#arr-red)"/>
+        <rect x="273" y="16" width="235" height="72" rx="10" fill="#f9ebeb" stroke="#9e2a2b" stroke-width="1.5"/>
+        <text x="390" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#9e2a2b">错路：本本主义 / 唯心估量</text>
+        <text x="390" y="64" text-anchor="middle" font-size="12" fill="#4a453e">照搬上级本本 · 闭眼冥思 · 记狗肉账</text>
+
+        <path d="M 508 52 L 568 52" stroke="#9e2a2b" stroke-width="2" fill="none" marker-end="url(#arr-red)"/>
+        <rect x="576" y="16" width="228" height="72" rx="10" fill="#f9ebeb" stroke="#9e2a2b" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <text x="690" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9e2a2b">必然恶果</text>
+        <text x="690" y="64" text-anchor="middle" font-size="12" fill="#4a453e">机会主义 / 盲动主义 · 失掉群众</text>
+
+        <!-- Lower Branch: Investigation (Success) -->
+        <path d="M 199 124 L 265 156" stroke="#245c5a" stroke-width="2" fill="none" marker-end="url(#arr-teal)"/>
+        <rect x="273" y="120" width="235" height="72" rx="10" fill="#eaf3f2" stroke="#245c5a" stroke-width="1.5"/>
+        <text x="390" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#245c5a">正路：实际社会经济调查</text>
+        <text x="390" y="168" text-anchor="middle" font-size="12" fill="#4a453e">解剖各阶级利益 · 亲身开调查会</text>
+
+        <path d="M 508 156 L 568 156" stroke="#245c5a" stroke-width="2" fill="none" marker-end="url(#arr-teal)"/>
+        <rect x="576" y="120" width="228" height="72" rx="10" fill="#eaf3f2" stroke="#245c5a" stroke-width="1.8"/>
+        <text x="690" y="146" text-anchor="middle" font-size="13.5" font-weight="700" fill="#245c5a">破局结果</text>
+        <text x="690" y="168" text-anchor="middle" font-size="12" fill="#4a453e">分清敌我友 · 定出正确斗争策略</text>
+      </svg>
+      <div class="diagram-caption">图 1：1930 年“身子下山、思想还在山上”的两条路线分叉</div>
+    </div>
+  </section>
+
+  <!-- 2. 全文逻辑图谱 -->
+  <section class="card" id="sec-map">
+    <div class="section-eyebrow">Section 02 · Mental Map (Dual Coding)</div>
+    <h2 class="section-title">一张图记住全篇七节骨架</h2>
+    <p style="margin-top:0;color:var(--ink-soft);">全篇 7 节层层递进，逻辑严密得像一份架构设计文档：<strong>立规矩 → 破迷思 → 查对象 → 给实操</strong>。</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 820 270" width="100%" height="auto" role="img" aria-label="反对本本主义七节结构逻辑图">
+        <defs>
+          <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a453e"/>
+          </marker>
+        </defs>
+        <!-- Row 1: 1 -> 2 -> 3 -> 4 -->
+        <rect x="14" y="20" width="175" height="86" rx="9" fill="#ffffff" stroke="#9e2a2b" stroke-width="1.8"/>
+        <text x="101" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#9e2a2b">一、立铁律</text>
+        <text x="101" y="66" text-anchor="middle" font-size="12.5" fill="#1f1c18">没有调查</text>
+        <text x="101" y="85" text-anchor="middle" font-size="12.5" fill="#1f1c18">没有发言权</text>
+
+        <path d="M 189 63 L 218 63" stroke="#4a453e" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+        <rect x="224" y="20" width="175" height="86" rx="9" fill="#ffffff" stroke="#9e2a2b" stroke-width="1.8"/>
+        <text x="311" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#9e2a2b">二、定本质</text>
+        <text x="311" y="66" text-anchor="middle" font-size="12.5" fill="#1f1c18">调查就是解决问题</text>
+        <text x="311" y="85" text-anchor="middle" font-size="12" fill="#7a7368">十月怀胎 → 一朝分娩</text>
+
+        <path d="M 399 63 L 428 63" stroke="#4a453e" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+        <rect x="434" y="20" width="175" height="86" rx="9" fill="#ffffff" stroke="#b07d3c" stroke-width="1.8"/>
+        <text x="521" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6b2f">三、破迷信</text>
+        <text x="521" y="66" text-anchor="middle" font-size="12.5" fill="#1f1c18">反对本本主义</text>
+        <text x="521" y="85" text-anchor="middle" font-size="12" fill="#7a7368">盲目执行 = 最高级怠工</text>
+
+        <path d="M 609 63 L 638 63" stroke="#4a453e" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+        <rect x="644" y="20" width="162" height="86" rx="9" fill="#ffffff" stroke="#b07d3c" stroke-width="1.8"/>
+        <text x="725" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6b2f">四、明后果</text>
+        <text x="725" y="66" text-anchor="middle" font-size="12.5" fill="#1f1c18">洗刷唯心精神</text>
+        <text x="725" y="85" text-anchor="middle" font-size="12" fill="#7a7368">防机会主义 / 盲动主义</text>
+
+        <!-- Connector down -->
+        <path d="M 725 106 L 725 134 L 135 134 L 135 156" stroke="#4a453e" stroke-width="1.6" fill="none" marker-end="url(#arr-dark)"/>
+
+        <!-- Row 2: 5 -> 6 -> 7 -->
+        <rect x="14" y="162" width="245" height="90" rx="9" fill="#eaf3f2" stroke="#245c5a" stroke-width="1.8"/>
+        <text x="136" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#245c5a">五、查什么？（目标与对象）</text>
+        <text x="136" y="208" text-anchor="middle" font-size="12.5" fill="#1f1c18">解剖 13 个社会阶级/阶层</text>
+        <text x="136" y="229" text-anchor="middle" font-size="12" fill="#4a453e">不记狗肉账 · 兼顾农村与城市</text>
+
+        <path d="M 259 207 L 288 207" stroke="#4a453e" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+        <rect x="294" y="162" width="230" height="90" rx="9" fill="#eaf3f2" stroke="#245c5a" stroke-width="1.8"/>
+        <text x="409" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#245c5a">六、谁来查？（主体责任）</text>
+        <text x="409" y="208" text-anchor="middle" font-size="12.5" fill="#1f1c18">中国同志了解中国情况</text>
+        <text x="409" y="229" text-anchor="middle" font-size="12" fill="#4a453e">策略在群众斗争中动态产生</text>
+
+        <path d="M 524 207 L 553 207" stroke="#4a453e" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+        <rect x="559" y="162" width="247" height="90" rx="9" fill="#245c5a" stroke="#183f3e" stroke-width="1.8"/>
+        <text x="682" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">七、怎么查？（SOP 实操）</text>
+        <text x="682" y="208" text-anchor="middle" font-size="12.5" fill="#e6f4f3">调查七法（纲目 · 亲身 · 自记）</text>
+        <text x="682" y="229" text-anchor="middle" font-size="12" fill="#c7e2e0">开讨论式调查会 · 解剖一只麻雀</text>
+      </svg>
+      <div class="diagram-caption">图 2：《反对本本主义》七节完整骨架——从“破”到“立”再到“可执行的 SOP”</div>
+    </div>
+  </section>
+
+  <!-- 3. 原始正文 -->
+  <section class="card" id="sec-orig">
+    <div class="section-eyebrow">Section 03 · Complete Original Text</div>
+    <h2 class="section-title">原始正文（官方第一卷 · 完整无删节）</h2>
+
+    <div class="original-toolbar">
+      <span>底本：《毛泽东选集》第一卷（官方版）· 1930 年 5 月</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-toggle active" id="btn-hl" onclick="toggleHighlight()">金句高亮：开</button>
+        <button class="btn-toggle" id="btn-fn" onclick="toggleFootnotes()">原注：展开</button>
+      </div>
+    </div>
+
+    <article class="original-text">
+      <div class="doc-meta">反对本本主义（一九三〇年五月）</div>
+      <div class="editor-note">毛泽东的这篇文章是为了反对当时红军中的教条主义思想而写的。那时没有用“教条主义”这个名称，而叫它做“本本主义”。</div>
+
+      <h3>一　没有调查，没有发言权⑴</h3>
+      <p><span class="hl">你对于某个问题没有调查，就停止你对于某个问题的发言权。</span>这不太野蛮了吗？一点也不野蛮。你对那个问题的现实情况和历史情况既然没有调查，不知底里，对于那个问题的发言便一定是瞎说一顿。瞎说一顿之不能解决问题是大家明了的，那末，停止你的发言权有什么不公道呢？许多的同志都成天地闭着眼睛在那里瞎说，这是共产党员的耻辱，岂有共产党员而可以闭着眼睛瞎说一顿的吗？</p>
+      <p class="slogan">要不得！</p>
+      <p class="slogan">要不得！</p>
+      <p class="slogan">注重调查！</p>
+      <p class="slogan">反对瞎说！</p>
+
+      <h3>二　调查就是解决问题</h3>
+      <p>你对于那个问题不能解决吗？那末，你就去调查那个问题的现状和它的历史吧！你完完全全调查明白了，你对那个问题就有解决的办法了。<span class="hl">一切结论产生于调查情况的末尾，而不是在它的先头。</span>只有蠢人，才是他一个人，或者邀集一堆人，不作调查，而只是冥思苦索地“想办法”，“打主意”。须知这是一定不能想出什么好办法，打出什么好主意的。换一句话说，他一定要产生错办法和错主意。</p>
+      <p>许多巡视员，许多游击队的领导者，许多新接任的工作干部，喜欢一到就宣布政见，看到一点表面，一个枝节，就指手画脚地说这也不对，那也错误。这种纯主观地“瞎说一顿”，实在是最可恶没有的。他一定要弄坏事情，一定要失掉群众，一定不能解决问题。</p>
+      <p>许多做领导工作的人，遇到困难问题，只是叹气，不能解决。他恼火，请求调动工作，理由是“才力小，干不下”。这是懦夫讲的话。迈开你的两脚，到你的工作范围的各部分各地方去走走，学个孔夫子的“每事问”⑵，任凭什么才力小也能解决问题，因为你未出门时脑子是空的，归来时脑子已经不是空的了，已经载来了解决问题的各种必要材料，问题就是这样子解决了。一定要出门吗？也不一定，可以召集那些明了情况的人来开个调查会，把你所谓困难问题的“来源”找到手，“现状”弄明白，你的这个困难问题也就容易解决了。</p>
+      <p><span class="hl">调查就像“十月怀胎”，解决问题就像“一朝分娩”。调查就是解决问题。</span></p>
+
+      <h3>三　反对本本主义</h3>
+      <p>以为上了书的就是对的，文化落后的中国农民至今还存着这种心理。不谓共产党内讨论问题，也还有人开口闭口“拿本本来”。我们说上级领导机关的指示是正确的，决不单是因为它出于“上级领导机关”，而是因为它的内容是适合于斗争中客观和主观情势的，是斗争所需要的。不根据实际情况进行讨论和审察，一味盲目执行，这种单纯建立在“上级”观念上的形式主义的态度是很不对的。为什么党的策略路线总是不能深入群众，就是这种形式主义在那里作怪。<span class="hl">盲目地表面上完全无异议地执行上级的指示，这不是真正在执行上级的指示，这是反对上级指示或者对上级指示怠工的最妙方法。</span></p>
+      <p>本本主义的社会科学研究法也同样是最危险的，甚至可能走上反革命的道路，中国有许多专门从书本上讨生活的从事社会科学研究的共产党员，不是一批一批地成了反革命吗？就是明显的证据。我们说马克思主义是对的，决不是因为马克思这个人是什么“先哲”，而是因为他的理论，在我们的实践中，在我们的斗争中，证明了是对的。我们的斗争需要马克思主义。我们欢迎这个理论，丝毫不存什么“先哲”一类的形式的甚至神秘的念头在里面。读过马克思主义“本本”的许多人，成了革命叛徒，那些不识字的工人常常能够很好地掌握马克思主义。<span class="hl">马克思主义的“本本”是要学习的，但是必须同我国的实际情况相结合。我们需要“本本”，但是一定要纠正脱离实际情况的本本主义。</span></p>
+      <p>怎样纠正这种本本主义？只有向实际情况作调查。</p>
+
+      <h3>四　离开实际调查就要产生唯心的阶级估量和唯心的工作指导，那末，它的结果，不是机会主义，便是盲动主义</h3>
+      <p>你不相信这个结论吗？事实要强迫你信。你试试离开实际调查去估量政治形势，去指导斗争工作，是不是空洞的唯心的呢？这种空洞的唯心的政治估量和工作指导，是不是要产生机会主义错误，或者盲动主义错误呢？一定要弄出错误。这并不是他在行动之前不留心计划，而是他于计划之前不留心了解社会实际情况，这是红军游击队里时常遇见的。那些李逵⑶式的官长，看见弟兄们犯事，就懵懵懂懂地乱处置一顿。结果，犯事人不服，闹出许多纠纷，领导者的威信也丧失干净，这不是红军里常见的吗？</p>
+      <p>必须洗刷唯心精神，防止一切机会主义盲动主义错误出现，才能完成争取群众战胜敌人的任务。必须努力作实际调查，才能洗刷唯心精神。</p>
+
+      <h3>五　社会经济调查，是为了得到正确的阶级估量，接着定出正确的斗争策略</h3>
+      <p>为什么要作社会经济调查？我们就是这样回答。因此，作为我们社会经济调查的对象的是社会的各阶级，而不是各种片断的社会现象。近来红军第四军的同志们一般的都注意调查工作了⑷，但是很多人的调查方法是错误的。<span class="hl">调查的结果就像挂了一篇狗肉账，像乡下人上街听了许多新奇故事，又像站在高山顶上观察人民城郭。这种调查用处不大，不能达到我们的主要目的。</span>我们的主要目的，是要明了社会各阶级的政治经济情况。我们调查所要得到的结论，是各阶级现在的以及历史的盛衰荣辱的情况。举例来说，我们调查农民成分时，不但要知道自耕农⑸，半自耕农⑹，佃农，这些以租佃关系区别的各种农民的数目有多少，我们尤其要知道富农，中农，贫农，这些以阶级区别阶层区别的各种农民的数目有多少。我们调查商人成分时，不但要知道粮食业、衣服业、药材业等行业的人数各有多少，尤其要调查小商人、中等商人、大商人各有多少。我们不仅要调查各业的情况，尤其要调查各业内部的阶级情况。我们不仅要调查各业之间的相互关系，尤其要调查各阶级之间的相互关系。我们调查工作的主要方法是解剖各种社会阶级，我们的终极目的是要明了各种阶级的相互关系，得到正确的阶级估量，然后定出我们正确的斗争策略，确定哪些阶级是革命斗争的主力，哪些阶级是我们应当争取的同盟者，哪些阶级是要打倒的。我们的目的完全在这里。</p>
+      <p>什么是调查时要注意的社会阶级？下面那些就是：</p>
+      <div class="class-list">
+        <span class="class-chip">工业无产阶级</span>
+        <span class="class-chip">手工业工人</span>
+        <span class="class-chip">雇农</span>
+        <span class="class-chip">贫农</span>
+        <span class="class-chip">城市贫民</span>
+        <span class="class-chip">游民</span>
+        <span class="class-chip">手工业者</span>
+        <span class="class-chip">小商人</span>
+        <span class="class-chip">中农</span>
+        <span class="class-chip">富农</span>
+        <span class="class-chip">地主阶级</span>
+        <span class="class-chip">商业资产阶级</span>
+        <span class="class-chip">工业资产阶级</span>
+      </div>
+      <p>这些阶级（有的是阶层）的状况，都是我们调查时要注意的。在我们暂时的工作区域中所没有的，只是工业无产阶级和工业资产阶级，其余都是经常碰见的。我们的斗争策略就是对这许多阶级阶层的策略。</p>
+      <p>我们从前的调查还有一个极大的缺点，就是偏于农村而不注意城市，以致许多同志对城市贫民和商业资产阶级这二者的策略始终模糊。<span class="hl">斗争的发展使我们离开山头跑向平地了⑺，我们的身子早已下山了，但是我们的思想依然还在山上。</span>我们要了解农村，也要了解城市，否则将不能适应革命斗争的需要。</p>
+
+      <h3>六　中国革命斗争的胜利要靠中国同志了解中国情况</h3>
+      <p>我们的斗争目的是要从民权主义转变到社会主义。我们的任务第一步是，争取工人阶级的大多数，发动农民群众和城市贫民，打倒地主阶级，打倒帝国主义，打倒国民党政权，完成民权主义革命。由这种斗争的发展，跟着就要执行社会主义革命的任务。这些伟大的革命任务的完成不是简单容易的，它全靠无产阶级政党的斗争策略的正确和坚决。倘若无产阶级政党的斗争策略是错误的，或者是动摇犹豫的，那末，革命就非走向暂时的失败不可。须知资产阶级政党也是天天在那里讨论斗争策略的，他们的问题是怎样在工人阶级中传播改良主义影响，使工人阶级受他们的欺骗，而脱离共产党的领导，怎样争取富农去消灭贫农的暴动，怎样组织流氓去镇压革命等等。在这样日益走向尖锐的短兵相接的阶级斗争的形势之下，无产阶级要取得胜利，就完全要靠他的政党——共产党的斗争策略的正确和坚决。<span class="hl">共产党的正确而不动摇的斗争策略，决不是少数人坐在房子里能够产生的，它是要在群众的斗争过程中才能产生的，这就是说要在实际经验中才能产生。</span>因此，我们需要时时了解社会情况，时时进行实际调查。那些具有一成不变的保守的形式的空洞乐观的头脑的同志们，以为现在的斗争策略已经是再好没有了，党的第六次全国代表大会的“本本”⑻保障了永久的胜利，只要遵守既定办法就无往而不胜利。这些想法是完全错误的，完全不是共产党人从斗争中创造新局面的思想路线，完全是一种保守路线。这种保守路线如不根本丢掉，将会给革命造成很大损失，也会害了这些同志自己。红军中显然有一部分同志是安于现状，不求甚解，空洞乐观，提倡所谓“无产阶级就是这样”的错误思想，饱食终日，坐在机关里面打瞌睡，从不肯伸只脚到社会群众中去调查调查。对人讲话一向是那几句老生常谈，使人厌听。我们要大声疾呼，唤醒这些同志：</p>
+      <p class="slogan">速速改变保守思想！</p>
+      <p class="slogan">换取共产党人的进步的斗争思想！</p>
+      <p class="slogan">到斗争中去！</p>
+      <p class="slogan">到群众中作实际调查去！</p>
+
+      <h3>七　调查的技术</h3>
+      <p class="sub-head">（1）要开调查会作讨论式的调查</p>
+      <p>只有这样才能近于正确，才能抽出结论。那种不开调查会，不作讨论式的调查，只凭一个人讲他的经验的方法，是容易犯错误的。那种只随便问一下子，不提出中心问题在会议席上经过辩论的方法，是不能抽出近于正确的结论的。</p>
+
+      <p class="sub-head">（2）调查会到些什么人？</p>
+      <p>要是能深切明了社会经济情况的人。以年龄说，老年人最好，因为他们有丰富的经验，不但懂得现状，而且明白因果。有斗争经验的青年人也要，因为他们有进步的思想，有锐利的观察。以职业说，工人也要，农民也要，商人也要，知识分子也要，有时兵士也要，流氓也要。自然，调查某个问题时，和那个问题无关的人不必在座，如调查商业时，工农学各业不必在座。</p>
+
+      <p class="sub-head">（3）开调查会人多好还是人少好？</p>
+      <p>看调查人的指挥能力。那种善于指挥的，可以多到十几个人或者二十几个人。人多有人多的好处，就是在做统计时（如征询贫农占农民总数的百分之几），在做结论时（如征询土地分配平均分好还是差别分好），能得到比较正确的回答。自然人多也有人多的坏处，指挥能力欠缺的人会无法使会场得到安静。究竟人多人少，要依调查人的情况决定。但是至少需要三人，不然会囿于见闻，不符合真实情况。</p>
+
+      <p class="sub-head">（4）要定调查纲目</p>
+      <p>纲目要事先准备，调查人按照纲目发问，会众口说。不明了的，有疑义的，提起辩论。所谓“调查纲目”，要有大纲，还要有细目，如“商业”是个大纲，“布匹”，“粮食”，“杂货”，“药材”都是细目，布匹下再分“洋布”，“土布”，“绸缎”各项细目。</p>
+
+      <p class="sub-head">（5）要亲身出马</p>
+      <p><span class="hl">凡担负指导工作的人，从乡政府主席到全国中央政府主席，从大队长到总司令，从支部书记到总书记，一定都要亲身从事社会经济的实际调查，不能单靠书面报告，因为二者是两回事。</span></p>
+
+      <p class="sub-head">（6）要深入</p>
+      <p>初次从事调查工作的人，要作一两回深入的调查工作，就是要了解一处地方（例如一个农村、一个城市），或者一个问题（例如粮食问题、货币问题）的底里。深切地了解一处地方或者一个问题了，往后调查别处地方、别个问题，便容易找到门路了。</p>
+
+      <p class="sub-head">（7）要自己做记录</p>
+      <p><span class="hl">调查不但要自己当主席，适当地指挥调查会的到会人，而且要自己做记录，把调查的结果记下来。假手于人是不行的。</span></p>
+
+      <div class="footnotes" id="footnotes-block">
+        <h4>原注</h4>
+        <p>〔1〕一九三一年四月二日毛泽东在《总政治部关于调查人口和土地状况的通知》中，对“没有调查，没有发言权”的论断作了补充和发展，提出“我们的口号是：一，不做调查没有发言权。二，不做正确的调查同样没有发言权。”</p>
+        <p>〔2〕见《论语·八佾》。原文是：“子入太庙，每事问。”</p>
+        <p>〔3〕李逵是《水浒传》中的一个英雄人物。他朴直豪爽，对农民革命事业很忠诚，但是处事鲁莽。</p>
+        <p>〔4〕毛泽东历来重视调查工作，把进行社会调查作为领导工作的首要任务和决定政策的基础。在毛泽东的倡导下，红军第四军的调查工作逐渐地开展起来。毛泽东还把进行社会调查规定为工作制度，红军政治部制订了详细的调查表，包括群众斗争状况、反动派状况、经济生活情况和农村各阶级占有土地的情况等项目。红军每到一个地方，都首先要弄清当地的阶级关系状况，然后再提出切合群众需要的口号。</p>
+        <p>〔5〕这里是指中农。</p>
+        <p>〔6〕见本卷《中国社会各阶级的分析》注〔10〕。</p>
+        <p>〔7〕这里所说的山头指江西、湖南边界的井冈山地区，平地指江西南部、福建西部地区。一九二九年一月，毛泽东、朱德率领红军第四军的主力，自井冈山出发，向江西南部、福建西部进军，开辟赣南、闽西两大革命根据地。</p>
+        <p>〔8〕指一九二八年六月至七月召开的中国共产党第六次全国代表大会通过的各项决议案。一九二九年初，红军第四军前敌委员会曾经把这些决议案汇集印成单行本，发给红军和地方的党组织。</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- 4. 精读解析 -->
+  <section class="card" id="sec-deep">
+    <div class="section-eyebrow">Section 04 · Deep Interpretation</div>
+    <h2 class="section-title">每日精读解析：把锐利思想翻译成大白话</h2>
+
+    <h3>一、四句最反直觉的核心金句拆解</h3>
+
+    <div class="quote-pair">
+      <div class="quote-orig"><span class="quote-label lbl-orig">原文</span>一切结论产生于调查情况的末尾，而不是在它的先头。调查就像“十月怀胎”，解决问题就像“一朝分娩”。</div>
+      <div class="quote-plain"><span class="quote-label lbl-plain">人话</span>很多人觉得自己“脑子卡死、想不出方案”，其实不是智商不够，而是手里没有一手事实材料在空转。把现状和历史脉络摸透了，解法自己就浮出来了；最忌讳先拍脑袋定方向，再满世界找论据给自己凑数。</div>
+    </div>
+
+    <div class="quote-pair">
+      <div class="quote-orig"><span class="quote-label lbl-orig">原文</span>盲目地表面上完全无异议地执行上级的指示，这不是真正在执行上级的指示，这是反对上级指示或者对上级指示怠工的最妙方法。</div>
+      <div class="quote-plain"><span class="quote-label lbl-plain">人话</span>职场和团队里最隐蔽的破坏者，往往不是当面提反对意见的人，而是嘴上秒回“收到、照办”、实际完全不结合现场约束就机械执行的“乖孩子”。最后把事搞砸，甩锅说“按上面要求做的”，本质就是最高级的怠工。</div>
+    </div>
+
+    <div class="quote-pair">
+      <div class="quote-orig"><span class="quote-label lbl-orig">原文</span>我们需要“本本”，但是一定要纠正脱离实际情况的本本主义。</div>
+      <div class="quote-plain"><span class="quote-label lbl-plain">人话</span>注意分寸！毛选从不反读书、反理论，而是反“把理论当圣旨、拿去硬套完全不同的现场”。理论是工具箱，不是标准答案；检验理论对不对的唯一标尺，是它在你眼前的实战里管不管用。</div>
+    </div>
+
+    <div class="quote-pair">
+      <div class="quote-orig"><span class="quote-label lbl-orig">原文</span>我们的身子早已下山了，但是我们的思想依然还在山上。</div>
+      <div class="quote-plain"><span class="quote-label lbl-plain">人话</span>这就是现代组织学说的“路径依赖”。环境、规模、阶段全变了，脑子还停留在上一个成功阶段的经验里，迟早吃大亏。</div>
+    </div>
+
+    <h3>二、治“假调查”的七条实操 SOP（原文第七节提炼）</h3>
+    <table class="clean-table">
+      <thead>
+        <tr>
+          <th style="width:20%;">技术要点</th>
+          <th style="width:42%;">毛选原意（怎么操作）</th>
+          <th style="width:38%;">治什么常见病？</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 讨论式调查会</strong></td>
+          <td>提中心问题，让多方在会上辩论、交叉印证</td>
+          <td>治“偏听一个人一面之词”或“随便问两句”</td>
+        </tr>
+        <tr>
+          <td><strong>2. 选对到会人</strong></td>
+          <td>找懂因果的老人 + 观察锐利的青年，按议题选相关角色</td>
+          <td>治“拉一堆无关的人凑数开大锅饭会”</td>
+        </tr>
+        <tr>
+          <td><strong>3. 控制人数（≥3）</strong></td>
+          <td>至少 3 人避免单一视角局限；上限看主持控场能力</td>
+          <td>治“单样本幸存者偏差”与“人多吵成菜市场”</td>
+        </tr>
+        <tr>
+          <td><strong>4. 事先定纲目</strong></td>
+          <td>大纲拆细目，细目再拆子项（商业→布匹→洋/土/绸）</td>
+          <td>治“逛街式调研、记一篇没用的狗肉账”</td>
+        </tr>
+        <tr>
+          <td><strong>5. 亲身出马</strong></td>
+          <td>决策者本人必须下场摸一手现场，不能只看书面汇报</td>
+          <td>治“层层过滤失真、被漂亮 PPT 蒙蔽”</td>
+        </tr>
+        <tr>
+          <td><strong>6. 深入一个点</strong></td>
+          <td>先彻彻底底解剖一个样本的底里，再横向迁移</td>
+          <td>治“走马观花、十个地方每个只看三分钟”</td>
+        </tr>
+        <tr>
+          <td><strong>7. 自己做记录</strong></td>
+          <td>亲自当主持且亲自记笔记，绝不假手于人</td>
+          <td>治“别人记的摘要丢掉最关键的微妙矛盾”</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 5. 人生与工作双线映射 -->
+  <section class="card" id="sec-work">
+    <div class="section-eyebrow">Section 05 · Life &amp; Work Transfer</div>
+    <h2 class="section-title">映射到你的人生、自我成长与工作实战</h2>
+
+    <h3>一、人生方法论（格局、关系与自我迭代）</h3>
+    <div class="grid-3">
+      <div class="mini-card ochre">
+        <div class="mini-card-title">1. 破除“焦虑空转”</div>
+        <p><strong>对应“调查就是解决问题”</strong>：人生最消耗人的不是难，而是坐在原地对着脑子里的恐惧空想（职业转折、家庭事务、重大选择）。迈开腿去问 3 个走过这条路的人、把真实成本和选项写到纸上，焦虑立刻消掉一半。</p>
+      </div>
+      <div class="mini-card ochre">
+        <div class="mini-card-title">2. 识人、处事与家庭沟通</div>
+        <p><strong>对应“反对李逵式乱处置”</strong>：无论带孩子、与家人意见不合，还是处人际关系，最忌看到一个表面现象就上头定性。先问清“来源”和“现状”，搞清楚对方的真实处境与诉求，再做判断，才不会伤感情、失信任。</p>
+      </div>
+      <div class="mini-card ochre">
+        <div class="mini-card-title">3. 摆脱人生的“旧山头”</div>
+        <p><strong>对应“身子下山、思想还在山上”</strong>：30 岁以后人生阶段、家庭责任、行业周期都变了，拿十年前“听话照做就能赢”的旧本本硬套今天的生活，一定会拧巴。定期审视自己哪些旧习惯已经过时，才是真清醒。</p>
+      </div>
+    </div>
+
+    <h3>二、工作、工程与 AI 协作</h3>
+    <div class="grid-3">
+      <div class="mini-card">
+        <div class="mini-card-title">1. 系统排障 &amp; 架构决策</div>
+        <p><strong>对应“先只读、后方案”</strong>：不看日志、不测基线就拍脑袋改配置/加缓存，就是“在调查先头下结论”。先拉满一手现场数据（日志、P99、RSS、链路），解法自然浮出水面。</p>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title">2. 深度成长与面试打穿</div>
+        <p><strong>对应“深入解剖一只麻雀”</strong>：死背八股文和架构本本，一追问真实瓶颈就露馅；把 1 个核心项目的数据流、故障边界、取舍权衡彻底打穿，其他项目一通百通。</p>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title">3. 控多 Bot / 读二手汇报</div>
+        <p><strong>对应“不能单靠书面报告”</strong>：Agent 或他人报“一切正常”是二手摘要，关键节点必须亲自抽查一手现场、原始日志与真实证据；重要判断要多视角交叉印证。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 记忆触发器与主动回忆 -->
+  <section class="card" id="sec-mem">
+    <div class="section-eyebrow">Section 06 · Memory Encoding &amp; Active Recall</div>
+    <h2 class="section-title">防止遗忘：情境触发器 + 主动回忆自测</h2>
+
+    <h3>一、3 条 If-Then 实战触发器（把书装进条件反射）</h3>
+    <div class="trigger-item">
+      <span class="trigger-tag">触发 1</span>
+      <div><strong>当你卡在难题前、脑子开始烦躁空转时 →</strong> 立刻默念“十月怀胎、一朝分娩”，停下空想，去补一手数据/日志/现场事实。</div>
+    </div>
+    <div class="trigger-item">
+      <span class="trigger-tag">触发 2</span>
+      <div><strong>当你看到“最佳实践 / 上级要求 / 权威方案”想直接照抄时 →</strong> 立刻反问：“它适配我眼前这个‘平地’场景吗？盲目照搬是不是最高级怠工？”</div>
+    </div>
+    <div class="trigger-item">
+      <span class="trigger-tag">触发 3</span>
+      <div><strong>当你做调研或听汇报发现全是零散信息时 →</strong> 立刻自查“狗肉账警告”——先列大纲与细目、看各角色真实利益关系，亲自抽查一手原始记录。</div>
+    </div>
+
+    <h3>二、主动回忆自测（先在脑子里答，再点揭晓）</h3>
+
+    <div class="quiz-card">
+      <div class="quiz-q">Q1（判断）：按照《反对本本主义》，拿到上级指示或权威规范后，一字不改、毫无异议地照搬执行，是最稳妥、最负责的态度。对还是错？</div>
+      <button class="btn-toggle" onclick="toggleAns('a1', this)">揭晓答案</button>
+      <div class="quiz-ans" id="a1"><strong>错。</strong>原文直言：“盲目地表面上完全无异议地执行上级的指示，这不是真正在执行上级的指示，这是反对上级指示或者对上级指示怠工的最妙方法。”必须结合实际情势审察与讨论。</div>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-q">Q2（填空）：原文把“调查”和“解决问题”比喻成哪两个相连的过程？并补出核心原则：一切结论产生于调查情况的 ______，而不是在它的 ______。</div>
+      <button class="btn-toggle" onclick="toggleAns('a2', this)">揭晓答案</button>
+      <div class="quiz-ans" id="a2">调查像<strong>“十月怀胎”</strong>，解决问题像<strong>“一朝分娩”</strong>；一切结论产生于调查情况的<strong>末尾</strong>，而不是在它的<strong>先头</strong>。</div>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-q">Q3（场景提取）：你接手一个陌生系统，同事给了你一份 10 页总结文档，说“按大厂标准上微服务就行”。用今天学到的至少两条“调查技术”，你会怎么反手破局？</div>
+      <button class="btn-toggle" onclick="toggleAns('a3', this)">查看参考思路</button>
+      <div class="quiz-ans" id="a3">① <strong>亲身出马 + 不单靠书面报告</strong>：直接看线上流量、延迟、错误日志与真实代码结构；② <strong>定纲目 + 深入解剖一个核心链路</strong>：按业务量/瓶颈/团队规模拆细目，先打穿一条主链路；③ <strong>开 ≥3 人讨论式调查会</strong>：拉开发、运维、业务方交叉辩论真痛点，避免“本本主义”硬上微服务。</div>
+    </div>
+
+    <h3>三、间隔重复回看打卡（点击切换状态，记在当前浏览器）</h3>
+    <div class="sr-grid" id="sr-grid">
+      <div class="sr-box" data-key="sr-d1" onclick="toggleSR(this)">
+        <div class="sr-day">第 1 天</div>
+        <div class="sr-date">12-30 · 复述骨架</div>
+      </div>
+      <div class="sr-box" data-key="sr-d3" onclick="toggleSR(this)">
+        <div class="sr-day">第 3 天</div>
+        <div class="sr-date">01-01 · 默答 3 题</div>
+      </div>
+      <div class="sr-box" data-key="sr-d7" onclick="toggleSR(this)">
+        <div class="sr-day">第 7 天</div>
+        <div class="sr-date">01-05 · 对照实战</div>
+      </div>
+      <div class="sr-box" data-key="sr-d21" onclick="toggleSR(this)">
+        <div class="sr-day">第 21 天</div>
+        <div class="sr-date">01-19 · 长期固化</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    每日毛选精读 · Day 1｜底本：毛泽东选集第一卷（官方版）·《反对本本主义》（1930年5月）
+  </footer>
+</main>
+
+<script>
+  function setSpeed(rate, btn) {
+    const audio = document.getElementById('podcast-audio');
+    if (audio) audio.playbackRate = rate;
+    btn.parentElement.querySelectorAll('.btn-toggle').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  function toggleHighlight() {
+    document.body.classList.toggle('highlight-on');
+    const on = document.body.classList.contains('highlight-on');
+    const btn = document.getElementById('btn-hl');
+    btn.textContent = on ? '金句高亮：开' : '金句高亮：关';
+    btn.classList.toggle('active', on);
+  }
+  function toggleFootnotes() {
+    const el = document.getElementById('footnotes-block');
+    const hidden = el.style.display === 'none';
+    el.style.display = hidden ? 'block' : 'none';
+    const btn = document.getElementById('btn-fn');
+    btn.textContent = hidden ? '原注：展开' : '原注：收起';
+    btn.classList.toggle('active', !hidden);
+  }
+  function toggleAns(id, btn) {
+    const el = document.getElementById(id);
+    const shown = el.classList.toggle('show');
+    btn.textContent = shown ? '收起答案' : '揭晓答案';
+    btn.classList.toggle('active', shown);
+  }
+  function toggleSR(el) {
+    el.classList.toggle('done');
+    const key = 'maoxuan-day1-' + el.dataset.key;
+    try { localStorage.setItem(key, el.classList.contains('done') ? '1' : '0'); } catch (e) {}
+  }
+  (function initSR() {
+    document.querySelectorAll('.sr-box').forEach(el => {
+      try {
+        if (localStorage.getItem('maoxuan-day1-' + el.dataset.key) === '1') {
+          el.classList.add('done');
+        }
+      } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>

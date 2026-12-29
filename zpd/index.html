@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZPD 认知拓展馆 · 每日精读档案</title>
+<style>
+  :root {
+    --paper: #faf7f2;
+    --card: #ffffff;
+    --warm: #f3ede2;
+    --ink: #1f1c18;
+    --soft: #4a453e;
+    --muted: #7a7368;
+    --teal: #245c5a;
+    --teal-soft: #eaf3f2;
+    --border: #e5ddd0;
+    --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+    --font-sans: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.75;
+  }
+  header {
+    background: linear-gradient(135deg, #172a2a 0%, #245c5a 60%, #1a2423 100%);
+    color: #f4f9f8;
+    padding: 40px 24px 32px;
+    border-bottom: 4px solid #3c8c88;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  .back-link { color: #bfe0de; text-decoration: none; font-size: 13px; display: inline-block; margin-bottom: 10px; }
+  .back-link:hover { text-decoration: underline; }
+  header h1 {
+    font-family: var(--font-serif);
+    margin: 0 0 8px;
+    font-size: 32px;
+    letter-spacing: 2px;
+  }
+  header p { margin: 0; color: #d3e7e6; font-size: 14.5px; }
+  main { padding: 28px 20px 60px; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .stat-k { font-size: 12px; color: var(--muted); }
+  .stat-v { font-size: 20px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+  .note-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .note-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--teal);
+    box-shadow: 0 6px 20px rgba(31, 28, 24, 0.08);
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .tag {
+    font-size: 12px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .tag-day { background: var(--teal); color: #fff; }
+  .tag-field { background: var(--teal-soft); color: var(--teal); }
+  .tag-date { font-size: 12.5px; color: var(--muted); margin-left: auto; }
+  .note-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .note-thesis { margin: 0; font-size: 14px; color: var(--soft); }
+  .section-h { font-size: 13px; letter-spacing: 1px; color: var(--muted); font-weight: 700; margin: 24px 0 12px; }
+  footer { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 32px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="back-link" href="../index.html">← 返回每日精读馆首页</a>
+    <h1>ZPD 认知拓展馆</h1>
+    <p>大白话讲透硬核底层原理 · 跨学科思维模型 · 人生与工程双线映射</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-k">已归档期数</div>
+      <div class="stat-v">6 期（Day 1–6）</div>
+    </div>
+    <div class="stat">
+      <div class="stat-k">当前风格</div>
+      <div class="stat-v">L1.5 白话讲透 + 图文播客</div>
+    </div>
+    <div class="stat">
+      <div class="stat-k">五段式复习手册</div>
+      <div class="stat-v"><a href="./review.md" style="color:var(--teal);text-decoration:none;">review.md →</a></div>
+    </div>
+  </div>
+
+  <div class="section-h">已归档文章（按时间倒序）</div>
+
+  <!-- NOTES_LIST_START -->
+  <a class="note-card" href="./2026-12-29.md">
+    <div class="meta-row">
+      <span class="tag tag-day">Day 6</span>
+      <span class="tag tag-field">统计决策 × 信息经济学</span>
+      <span class="tag-date">2026-12-29</span>
+    </div>
+    <div class="note-title">为什么 5 个 AI 一起开会投票，结果反而不如 1 个靠谱？</div>
+    <p class="note-thesis">孔多塞陪审团定理（Condorcet 1785）+ 信息级联（Bikhchandani 等 1992）｜先盲后聚、异质纠错才是群体智慧的开关。</p>
+  </a>
+
+  <a class="note-card" href="./2026-12-28.md">
+    <div class="meta-row">
+      <span class="tag tag-day">Day 5</span>
+      <span class="tag tag-field">组织社会学 × 复杂系统安全</span>
+      <span class="tag-date">2026-12-28</span>
+    </div>
+    <div class="note-title">为什么“多加一道保险”，反而更容易出大事故？</div>
+    <p class="note-thesis">正常事故理论（Charles Perrow 1984）+ 偏差正常化（Diane Vaughan 1996）｜紧耦合系统里的隐性复杂度与安全边界漂移。</p>
+  </a>
+
+  <a class="note-card" href="./2026-12-26.md">
+    <div class="meta-row">
+      <span class="tag tag-day">Day 4</span>
+      <span class="tag tag-field">人因工程 × 认知科学</span>
+      <span class="tag-date">2026-12-26</span>
+    </div>
+    <div class="note-title">自动化越聪明，为什么人反而越容易在关键时刻掉链子？</div>
+    <p class="note-thesis">自动化铁律（Lisanne Bainbridge 1983）+ 自动化偏见（Skitka 等 1999）｜人机回路中的技能退化与盲从陷阱。</p>
+  </a>
+
+  <a class="note-card" href="./2026-12-25.md">
+    <div class="meta-row">
+      <span class="tag tag-day">Day 3</span>
+      <span class="tag tag-field">信息论 × 宏观经济学</span>
+      <span class="tag-date">2026-12-25</span>
+    </div>
+    <div class="note-title">有限注意力下的最优主动丢弃</div>
+    <p class="note-thesis">率失真理论（Shannon 1959）+ 信息瓶颈（Tishby 等 1999）+ 理性疏忽（Sims 2003）。</p>
+  </a>
+
+  <a class="note-card" href="./2026-12-24.md">
+    <div class="meta-row">
+      <span class="tag tag-day">Day 2</span>
+      <span class="tag tag-field">机制设计 × 契约理论</span>
+      <span class="tag-date">2026-12-24</span>
+    </div>
+    <div class="note-title">单一强指标为何触发注意力挤出与刷题失效？</div>
+    <p class="note-thesis">霍姆斯特朗–米尔格罗姆多任务代理模型（1991）+ 古德哈特定律四重失效（Manheim &amp; Garrabrant 2018）。</p>
+  </a>
+
+  <a class="note-card" href="./2026-12-23.md">
+    <div class="meta-row">
+      <span class="tag tag-day">Day 1</span>
+      <span class="tag tag-field">控制论 × 组织管理</span>
+      <span class="tag-date">2026-12-23</span>
+    </div>
+    <div class="note-title">系统复杂度与治理的分层约束</div>
+    <p class="note-thesis">必需多样性定律（Ashby 1956）+ 好调节器定理（Conant–Ashby 1970）+ 活力系统模型（Stafford Beer）。</p>
+  </a>
+  <!-- NOTES_LIST_END -->
+
+  <footer>
+    ZPD 认知拓展馆 ｜ 配套复习手册：<a href="./review.md" style="color:var(--teal);">review.md</a>
+  </footer>
+</main>
+</body>
+</html>

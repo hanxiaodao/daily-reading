@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日毛选精读 · 本地读书馆</title>
+<style>
+  :root {
+    --paper: #faf7f2;
+    --card: #ffffff;
+    --warm: #f3ede2;
+    --ink: #1f1c18;
+    --soft: #4a453e;
+    --muted: #7a7368;
+    --crimson: #9e2a2b;
+    --teal: #245c5a;
+    --border: #e5ddd0;
+    --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+    --font-sans: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.75;
+  }
+  header {
+    background: linear-gradient(135deg, #2b1d1b 0%, #3d2220 60%, #231b19 100%);
+    color: #f7f2e9;
+    padding: 40px 24px 32px;
+    border-bottom: 4px solid var(--crimson);
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header h1 {
+    font-family: var(--font-serif);
+    margin: 0 0 8px;
+    font-size: 32px;
+    letter-spacing: 2px;
+  }
+  header p { margin: 0; color: #d9cfc1; font-size: 14.5px; }
+  main { padding: 28px 20px 60px; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .stat-k { font-size: 12px; color: var(--muted); }
+  .stat-v { font-size: 20px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+  .note-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .note-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--crimson);
+    box-shadow: 0 6px 20px rgba(31, 28, 24, 0.08);
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .tag {
+    font-size: 12px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .tag-day { background: var(--crimson); color: #fff; }
+  .tag-vol { background: var(--warm); color: var(--ink); border: 1px solid var(--border); }
+  .tag-date { font-size: 12.5px; color: var(--muted); margin-left: auto; }
+  .note-title {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .note-thesis {
+    margin: 0;
+    font-size: 14px;
+    color: var(--soft);
+  }
+  .section-h {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    font-weight: 700;
+    margin: 24px 0 12px;
+  }
+  footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 32px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="../index.html" style="color:#e6c9c9;text-decoration:none;font-size:13px;display:inline-block;margin-bottom:8px;">← 返回每日精读馆首页</a><h1>每日毛选精读馆</h1>
+    <p>人生方法论 × 工作实战 · 先立背景、再读完整原文、图文双重编码、主动回忆防遗忘</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-k">已精读篇目</div>
+      <div class="stat-v">1 篇（Day 1）</div>
+    </div>
+    <div class="stat">
+      <div class="stat-k">当前主线</div>
+      <div class="stat-v">核心方法论名篇</div>
+    </div>
+    <div class="stat">
+      <div class="stat-k">本地原文底本</div>
+      <div class="stat-v">官方 1–5 卷 + 标注 6–7 卷</div>
+    </div>
+  </div>
+
+  <div class="section-h">已归档笔记（按时间倒序，点击直接阅读）</div>
+
+  <!-- NOTES_LIST_START -->
+  <a class="note-card" href="./2026-12-29-反对本本主义.html">
+    <div class="meta-row">
+      <span class="tag tag-day">Day 1</span>
+      <span class="tag tag-vol">官方第一卷 · 1930.05</span>
+      <span class="tag-date">2026-12-29</span>
+    </div>
+    <div class="note-title">《反对本本主义》</div>
+    <p class="note-thesis">核心：一切结论产生于调查情况的末尾，而不是在它的先头；调查像“十月怀胎”，解决问题像“一朝分娩”。（含历史分叉图、七节骨架图、完整原文、调查七法、人生与工作双线映射、3 条触发器与自测卡）</p>
+  </a>
+  <!-- NOTES_LIST_END -->
+
+  <footer>
+    每日毛选精读馆 ｜ 配套 Markdown 复习卡：<a href="./review.md" style="color:#9e2a2b;">review.md</a> ｜ <a href="../index.html" style="color:#9e2a2b;">返回总馆</a>
+  </footer>
+</main>
+</body>
+</html>

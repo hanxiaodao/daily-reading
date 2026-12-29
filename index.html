@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日精读馆 · 毛选精读 × ZPD 认知拓展</title>
+<style>
+  :root {
+    --paper: #faf7f2;
+    --card: #ffffff;
+    --warm: #f3ede2;
+    --ink: #1f1c18;
+    --soft: #4a453e;
+    --muted: #7a7368;
+    --crimson: #9e2a2b;
+    --teal: #245c5a;
+    --border: #e5ddd0;
+    --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+    --font-sans: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.75;
+  }
+  header {
+    background: linear-gradient(135deg, #1f1c18 0%, #332320 55%, #1c2c2b 100%);
+    color: #f7f2e9;
+    padding: 52px 24px 42px;
+    border-bottom: 4px solid var(--crimson);
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header h1 {
+    font-family: var(--font-serif);
+    margin: 0 0 10px;
+    font-size: clamp(28px, 4.5vw, 38px);
+    letter-spacing: 2px;
+  }
+  header p { margin: 0; color: #d9cfc1; font-size: 15px; max-width: 680px; }
+  main { padding: 34px 20px 64px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .hub-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px 24px;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .hub-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(31, 28, 24, 0.09);
+  }
+  .hub-card.mx:hover { border-color: var(--crimson); }
+  .hub-card.zpd:hover { border-color: var(--teal); }
+  .pill {
+    display: inline-block;
+    width: fit-content;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .pill-mx { background: #f9ebeb; color: var(--crimson); }
+  .pill-zpd { background: #eaf3f2; color: var(--teal); }
+  .hub-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .hub-desc {
+    margin: 0 0 18px;
+    font-size: 14.5px;
+    color: var(--soft);
+    flex: 1;
+  }
+  .hub-meta {
+    font-size: 13px;
+    color: var(--muted);
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>每日精读馆</h1>
+    <p>第一性原理学习档案：历史情境锚定 · 图文双重编码 · 双音色通勤播客 · 人生与工程双线映射 · 主动回忆防遗忘</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <a class="hub-card mx" href="./maoxuan/index.html">
+      <span class="pill pill-mx">工作日 08:50 更新</span>
+      <div class="hub-title">毛选精读馆</div>
+      <p class="hub-desc">从核心方法论名篇切入（《反对本本主义》《实践论》《矛盾论》《论持久战》等），先给完整原文再做大白话精读，配双音色播客 MP3 与人生/工作双线映射。</p>
+      <div class="hub-meta">官方 1–5 卷 + 显式标注非官方 6–7 卷 · 图文 + MP3</div>
+    </a>
+
+    <a class="hub-card zpd" href="./zpd/index.html">
+      <span class="pill pill-zpd">每日 09:20 更新</span>
+      <div class="hub-title">ZPD 认知拓展馆</div>
+      <p class="hub-desc">围绕最近发展区（ZPD）跨学科拓展：控制论、机制设计、信息论、人因工程、复杂系统安全、统计决策……用大白话讲透底层原理，配逻辑图与播客音频。</p>
+      <div class="hub-meta">已归档 Day 1–6 · 持续迭代图文 + MP3 版</div>
+    </a>
+  </div>
+
+  <footer>
+    Daily Reading Archive · Powered by GitHub Pages
+  </footer>
+</main>
+</body>
+</html>
