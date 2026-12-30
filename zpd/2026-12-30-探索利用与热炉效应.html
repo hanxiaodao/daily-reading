@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日 ZPD 认知拓展 · Day 7｜为什么吃过一次亏就彻底拉黑，反而让你越学越保守？</title>
+<style>
+  :root {
+    --paper: #faf7f2; --paper-card: #ffffff; --paper-warm: #f3ede2;
+    --ink: #1f1c18; --ink-soft: #4a453e; --ink-muted: #7a7368;
+    --accent: #245c5a; --accent-soft: #eaf3f2;
+    --ochre: #9a6b2f; --ochre-soft: #fbf4e6;
+    --teal: #245c5a; --teal-soft: #eaf3f2;
+    --crimson: #9e2a2b; --crimson-soft: #f9ebeb;
+    --border: #e5ddd0; --shadow: 0 4px 20px rgba(31, 28, 24, 0.05); --radius: 12px;
+    --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", Georgia, serif;
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); line-height: 1.8; }
+  code { background: var(--paper-warm); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  .hero { background: linear-gradient(135deg, #172a2a 0%, #245c5a 58%, #1a2423 100%); color: #f7f2e9; padding: 38px 24px 32px; border-bottom: 4px solid var(--accent); }
+  .hero-inner { max-width: 880px; margin: 0 auto; }
+  .back-link { color: rgba(247,242,233,0.75); text-decoration: none; font-size: 13px; display: inline-block; margin-bottom: 10px; }
+  .back-link:hover { color: #fff; text-decoration: underline; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .badge { font-size: 12px; padding: 3px 10px; border-radius: 999px; font-weight: 500; }
+  .badge-accent { background: var(--accent); color: #fff; }
+  .badge-outline { border: 1px solid rgba(247,242,233,0.35); color: #e8dfd1; }
+  .hero h1 { font-family: var(--font-serif); font-size: clamp(25px, 4.5vw, 36px); margin: 0 0 10px; letter-spacing: 1.5px; }
+  .hero-sub { color: #d9cfc1; font-size: 14.5px; margin: 0 0 18px; max-width: 680px; }
+  .hero-thesis { background: rgba(255,255,255,0.08); border-left: 3px solid #d98a4e; padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 15px; color: #fff6ea; }
+  .toc-bar { position: sticky; top: 0; z-index: 20; background: rgba(250, 247, 242, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  .toc-inner { max-width: 880px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .toc-link { white-space: nowrap; text-decoration: none; color: var(--ink-soft); font-size: 13px; padding: 5px 12px; border-radius: 999px; background: var(--paper-warm); }
+  .toc-link:hover { background: var(--accent); color: #fff; }
+  .container { max-width: 880px; margin: 0 auto; padding: 24px 20px 60px; }
+  section.card { background: var(--paper-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 20px; box-shadow: var(--shadow); }
+  .section-eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+  h2.section-title { font-family: var(--font-serif); font-size: 22px; margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16.5px; margin: 20px 0 10px; color: var(--ink); }
+  .diagram-box { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 18px 0; overflow-x: auto; }
+  .diagram-caption { text-align: center; font-size: 12.5px; color: var(--ink-muted); margin-top: 8px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin: 12px 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .mini-card { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 15px; }
+  .mini-card.crimson { background: var(--crimson-soft); border-color: #ebc9c9; }
+  .mini-card.ochre { background: var(--ochre-soft); border-color: #ebd9b8; }
+  .mini-card.teal { background: var(--teal-soft); border-color: #c5dedc; }
+  .mini-card-title { font-weight: 700; font-size: 14.5px; margin-bottom: 6px; }
+  .mini-card p { margin: 0; font-size: 14px; color: var(--ink-soft); line-height: 1.65; }
+  .prose-body { font-size: 15.5px; line-height: 1.9; color: #24201b; }
+  .prose-body h3 { font-family: var(--font-serif); font-size: 18.5px; color: var(--accent); margin: 24px 0 10px; padding-left: 10px; border-left: 3px solid var(--accent); }
+  .prose-body p { margin: 0 0 14px; }
+  .prose-body ul { margin: 0 0 14px; padding-left: 22px; }
+  .prose-body li { margin-bottom: 6px; }
+  .socratic-box { background: var(--ochre-soft); border-left: 3px solid var(--ochre); padding: 12px 15px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14.5px; color: var(--ink); }
+  .original-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: var(--paper-warm); padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 13px; color: var(--ink-soft); }
+  .btn-toggle { background: #fff; border: 1px solid #d4c8b5; color: var(--ink); padding: 5px 12px; border-radius: 6px; font-size: 12.5px; cursor: pointer; font-family: inherit; }
+  .btn-toggle:hover, .btn-toggle.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .original-text { font-family: var(--font-serif); font-size: 16.5px; line-height: 2.0; color: #24201b; }
+  .original-text .doc-meta { text-align: center; color: var(--ink-muted); font-size: 14px; margin-bottom: 14px; }
+  .original-text .editor-note { background: var(--paper-warm); border-left: 3px solid var(--ochre); padding: 10px 14px; font-family: var(--font-sans); font-size: 14px; line-height: 1.7; color: var(--ink-soft); margin: 0 0 20px; border-radius: 0 6px 6px 0; }
+  .original-text h3 { font-family: var(--font-serif); font-size: 19px; color: var(--accent); margin: 24px 0 10px; padding-left: 10px; border-left: 3px solid var(--accent); }
+  .original-text p { margin: 0 0 14px; text-indent: 2em; }
+  .original-text .slogan { text-indent: 0; padding-left: 2em; font-weight: 700; color: var(--accent); margin: 6px 0; }
+  .original-text .sub-head { text-indent: 0; font-weight: 700; margin: 16px 0 6px; }
+  body.highlight-on .hl { background: linear-gradient(transparent 55%, rgba(217, 138, 78, 0.38) 55%); padding: 0 2px; border-radius: 2px; }
+  .footnotes { margin-top: 24px; padding-top: 16px; border-top: 1px dashed var(--border); font-family: var(--font-sans); font-size: 13.5px; line-height: 1.75; color: var(--ink-soft); }
+  .footnotes h4 { margin: 0 0 8px; font-size: 14px; color: var(--ink-muted); }
+  .footnotes p { text-indent: 0; margin: 6px 0; }
+  .quote-pair { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 12px 0; }
+  .quote-orig { background: var(--paper-warm); padding: 11px 15px; font-family: var(--font-serif); font-size: 15.5px; border-bottom: 1px solid var(--border); }
+  .quote-plain { background: #fff; padding: 11px 15px; font-size: 14.5px; color: var(--ink-soft); }
+  .quote-label { display: inline-block; font-family: var(--font-sans); font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 4px; margin-right: 6px; }
+  .lbl-orig { background: var(--accent); color: #fff; }
+  .lbl-plain { background: var(--teal); color: #fff; }
+  table.clean-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0; }
+  table.clean-table th, table.clean-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+  table.clean-table th { background: var(--paper-warm); font-weight: 700; }
+  .trigger-item { display: flex; gap: 12px; align-items: flex-start; padding: 11px 14px; background: var(--paper); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; font-size: 14.5px; }
+  .trigger-tag { flex-shrink: 0; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--accent); color: #fff; margin-top: 2px; }
+  .quiz-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; background: var(--paper); }
+  .quiz-q { font-weight: 600; font-size: 14.5px; margin-bottom: 10px; }
+  .quiz-ans { display: none; margin-top: 10px; padding: 10px 14px; background: var(--teal-soft); border-left: 3px solid var(--teal); border-radius: 0 6px 6px 0; font-size: 14px; }
+  .quiz-ans.show { display: block; }
+  footer { text-align: center; font-size: 12.5px; color: var(--ink-muted); margin-top: 20px; }
+  @media (max-width: 640px) { section.card { padding: 18px 15px; } }
+</style>
+</head>
+<body class="highlight-on">
+<header class="hero">
+  <div class="hero-inner">
+    <a class="back-link" href="./index.html">← 返回 ZPD 认知拓展馆</a>
+    <div class="badge-row">
+      <span class="badge badge-accent">组织学习 × 行为决策</span>
+      <span class="badge badge-outline">Day 7 · 2026-12-30</span>
+      <span class="badge badge-outline">March 1991 · Denrell–March 2001</span>
+    </div>
+    <h1>为什么吃过一次亏就彻底拉黑，反而让你越学越保守？</h1>
+    <p class="hero-sub">拆解“吃一堑长一智”背后的隐藏陷阱：为什么高估会被经验自动纠偏，低估却会永久锁死？</p>
+    <div class="hero-thesis"><strong>一句话核心：</strong>越有经验越容易画地为牢，不是因为你胆小，而是“高估会继续试、迟早纠偏；低估会立刻停、永不重测”的采样不对称——叠加老路见效快、新路起手慢，不知不觉就把你关进了局部最优的舒适牢笼。</div>
+  </div>
+</header>
+
+<nav class="toc-bar">
+  <div class="toc-inner"><a class="toc-link" href="#sec-1">1. 深度正文（图文）</a><a class="toc-link" href="#sec-2">2. 核心对照表</a><a class="toc-link" href="#sec-3">3. 人生与工程映射</a><a class="toc-link" href="#sec-4">4. 触发器与自测</a></div>
+</nav>
+
+<main class="container">
+  <section class="card" style="padding:16px 20px;background:var(--paper-warm);">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+      <div>
+        <strong style="font-size:14.5px;">🎧 播客朗读（云希主讲 · 云健读核心原理）</strong>
+        <div style="font-size:12px;color:var(--ink-muted);">在线直接播放；通勤锁屏听建议使用微信收到的 MP3 文件</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn-toggle active" onclick="setSpeed(1.0, this)">1.0x</button>
+        <button class="btn-toggle" onclick="setSpeed(1.25, this)">1.25x</button>
+        <button class="btn-toggle" onclick="setSpeed(1.5, this)">1.5x</button>
+      </div>
+    </div>
+    <audio id="podcast-audio" controls preload="metadata" style="width:100%;height:38px;" src="./audio/2026-12-30-探索利用与热炉效应.mp3">你的浏览器不支持音频播放。</audio>
+  </section>
+
+  <section class="card" id="sec-1">
+    <div class="section-eyebrow">01 · Full Deep Read</div>
+    <h2 class="section-title">深度正文（图文混排）</h2>
+    <article class="prose-body"><p>你有没有过这样的经历：公司楼下新开了一家小面馆，某天中午你头一回推门进去，碰巧赶上厨师手抖多放了一勺盐，吃得你直皱眉。从那天起，你在心里啪地贴了个标签——“这店难吃，拉黑”，往后三年路过再也没进过。</p>
+<p>再反过来想另一种情况：街角另一家网红店，平时出品其实很一般，但你第一次去时碰巧赶上刚出锅的头锅招牌菜，觉得还挺惊艳。于是下周你又去了第二次、第三次——结果两回吃下来，菜凉汤咸，你很快反应过来：“原来第一次只是运气好，这店其实一般。”</p>
+<p>你看，同样是<strong>第一印象判错了</strong>，结局却天差地别。<strong>高估了一家烂店，你会继续去吃，新数据很快把误判纠回来；可低估了一家好店，你转身拉黑、再也不去，这辈子都不会知道原来只是那天厨师手抖。</strong></p>
+<h3>一、热炉效应：马克·吐温的猫与“纠偏不对称”</h3>
+<p>1897 年，美国作家马克·吐温在游记《赤道漫游记》（*Following the Equator*）第 11 章写过一句极妙的话：我们得小心，只从经历里汲取它真正包含的智慧，然后适可而止——免得像那只一屁股坐上滚烫炉盖的猫。<strong>它这辈子再也不会坐烫炉盖了，这很好；但它也再也不会坐冷炉盖了。</strong></p>
+<p>一百多年后，斯坦福学者杰克·丹雷尔（Jerker Denrell）与组织学泰斗詹姆斯·马奇（James G. March）在 2001 年的《组织科学》（*Organization Science*）上，把这只猫的悲剧提炼成了一个极具穿透力的概念——<strong>热炉效应（Hot Stove Effect）</strong>。</p>
+<p>他们的核心发现非常反直觉：<strong>就算一个人完全理性、毫不情绪化，只要他按“好就接着干、坏就躲着走”的常识从经验里学习，结果必然会系统性地变得过度保守、对陌生选项抱有偏见。</strong>原因不在心理脆弱，而在<strong>自适应采样（Adaptive Sampling）</strong>天然自带一个结构性漏洞：你的行动决定了你能看到什么新数据。你觉得某条路行，才会继续走、继续采样，误判就会在后续反馈里自动摊平；你觉得某条路不行，就会立刻停手，信息流当场掐断，<strong>假阴性（误杀好选项）永远得不到纠偏的机会</strong>。</p>
+<div class="diagram-box"><svg viewBox="0 0 820 235" width="100%" height="auto" role="img" aria-label="热炉效应的纠偏不对称机制"><defs><marker id="m-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#245c5a"/></marker><marker id="m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#9e2a2b"/></marker></defs><rect x="12" y="68" width="164" height="96" rx="10" fill="#fbf4e6" stroke="#9a6b2f" stroke-width="1.6"/><text x="94" y="96" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f1c18">初次尝试的随机误差</text><text x="94" y="119" text-anchor="middle" font-size="12" fill="#4a453e">新选项自带波动</text><text x="94" y="140" text-anchor="middle" font-size="11.5" fill="#7a7368">第一印象可能判错</text><path d="M 176 96 L 230 56" stroke="#245c5a" stroke-width="2" fill="none" marker-end="url(#m-teal)"/><rect x="238" y="16" width="190" height="78" rx="10" fill="#eaf3f2" stroke="#245c5a" stroke-width="1.6"/><text x="333" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#245c5a">偶然高估（假阳性）</text><text x="333" y="63" text-anchor="middle" font-size="12" fill="#4a453e">觉得不错 → 继续再试</text><text x="333" y="81" text-anchor="middle" font-size="11.5" fill="#245c5a">持续流入新样本</text><path d="M 428 55 L 478 55" stroke="#245c5a" stroke-width="2" fill="none" marker-end="url(#m-teal)"/><rect x="486" y="16" width="320" height="78" rx="10" fill="#245c5a"/><text x="646" y="44" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">自动纠偏：迅速看穿真实水平</text><text x="646" y="66" text-anchor="middle" font-size="12" fill="#d3e7e6">多试几次，平均值把运气成分冲淡</text><text x="646" y="83" text-anchor="middle" font-size="11.5" fill="#b7dad8">高估很难长期存活</text><path d="M 176 136 L 230 176" stroke="#9e2a2b" stroke-width="2" fill="none" marker-end="url(#m-red)"/><rect x="238" y="138" width="190" height="80" rx="10" fill="#f9ebeb" stroke="#9e2a2b" stroke-width="1.6"/><text x="333" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="#9e2a2b">偶然低估（假阴性）</text><text x="333" y="185" text-anchor="middle" font-size="12" fill="#4a453e">体验糟糕 → 立刻拉黑</text><text x="333" y="204" text-anchor="middle" font-size="11.5" fill="#9e2a2b">新样本彻底归零</text><path d="M 428 178 L 478 178" stroke="#9e2a2b" stroke-width="2" fill="none" marker-end="url(#m-red)"/><rect x="486" y="138" width="320" height="80" rx="10" fill="#f9ebeb" stroke="#9e2a2b" stroke-width="1.8" stroke-dasharray="6 3"/><text x="646" y="166" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9e2a2b">永久锁死：把“冷炉盖”也一并避开</text><text x="646" y="188" text-anchor="middle" font-size="12" fill="#4a453e">停止采样 = 永远拿不到翻盘证据</text><text x="646" y="207" text-anchor="middle" font-size="11.5" fill="#9e2a2b">系统性滑向过度保守与错失良机</text></svg><div class="diagram-caption">图 1：热炉效应（Denrell &amp; March, 2001）——自适应采样下，高估会自动纠偏，低估却因停止采样而永久锁死</div></div>
+<div class="socratic-box">停下来想一秒：你现在心里笃定“绝对不好用”的某个工具、某个技术栈，或者觉得“绝对不适合自己”的某类工作机会，你是反复验证过五次才下结论的，还是仅仅因为第一次撞上了那只烫炉盖？</div>
+<p>心理学实验室也把这套机制拍了个清清楚楚。2004 年，俄亥俄州立大学的罗素·法齐奥（Russell H. Fazio）、理查德·艾泽（J. Richard Eiser）与娜塔莉·舒克（Natalie J. Shook）在《人格与社会心理学杂志》发表了著名的<strong>“豆子节”（BeanFest）实验</strong>。受试者要在一款生存游戏里靠吃虚拟豆子活下去——屏幕上的豆子按“圆到长”的形状和“1 到 10 颗”斑点组合成 100 种花样，有的豆子吃下去加能量，有的扣能量，但不吃永远不知道好坏。</p>
+<p>结果实验跑出了极其稳定的不对称：大家对<strong>坏豆子记得又快又牢</strong>，却错过了大量其实能加分的好豆子；更绝的是，当游戏后期放出从未见过的新豆子时，只要它稍微沾了一点坏豆子的特征，受试者就会毫不犹豫地避开。因为在“只有靠近才能拿信息”的规则下，一次退缩就永远关上了认识真相的大门。</p>
+<h3>二、探索与利用困境：为什么“越厉害的熟手，越容易被时代淘汰”</h3>
+<p>热炉效应已经够狠了，可现实里它还常常和另一个底层规律联手——那就是詹姆斯·马奇早在 1991 年提出的<strong>探索与利用困境（Exploration vs. Exploitation）</strong>。</p>
+<p>所谓<strong>利用（Exploitation）</strong>，就是打磨已经跑通的老手艺、复用熟透的架构和流程；所谓<strong>探索（Exploration）</strong>，就是去试新框架、新模型、新业务路线。为什么个人和公司往往嘴上喊着要创新，身体却诚实地越做越保守？因为两者的<strong>反馈节奏严重不对等</strong>：</p>
+<ul><li><strong>利用的回报近在眼前、确定性高</strong>：你把老办法再优化 5%，今天下午就能看到指标上涨，正反馈立竿见影。</li><li><strong>探索的回报远在天边、起手必磕绊</strong>：你刚换一套新工具或新打法，头三天一定比老办法慢、还容易踩环境坑，大概率先收获一波负反馈。</li></ul>
+<p>把这两条规律叠在一起，闭环就彻底锁死了：<strong>探索前期天然容易吃瘪 → 吃瘪立刻触发热炉效应 → 大脑认定“新路子果然不靠谱” → 退回老路继续精炼利用 → 老路越练越顺手，换成新路的短期落差就更大。</strong>这就是组织学里常说的“能力陷阱”（Competency Trap）：你不是被失败打败的，而是被自己过去最擅长的成功困死在了局部山头，直到外部环境一变，整座山头一起沉没。</p>
+<div class="diagram-box"><svg viewBox="0 0 820 240" width="100%" height="auto" role="img" aria-label="探索与利用反馈陷阱及破局双阀"><defs><marker id="m-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4a453e"/></marker><marker id="m-red2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#9e2a2b"/></marker></defs><rect x="14" y="16" width="245" height="76" rx="10" fill="#fbf4e6" stroke="#9a6b2f" stroke-width="1.6"/><text x="136" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9a6b2f">利用老路（Exploitation）</text><text x="136" y="63" text-anchor="middle" font-size="12" fill="#4a453e">回报快 · 确定性高 · 越练越熟</text><text x="136" y="81" text-anchor="middle" font-size="11.5" fill="#7a7368">短期指标立竿见影</text><path d="M 259 54 L 310 54" stroke="#4a453e" stroke-width="1.8" marker-end="url(#m-dark)"/><rect x="318" y="16" width="220" height="76" rx="10" fill="#ffffff" stroke="#9a6b2f" stroke-width="1.6"/><text x="428" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#1f1c18">正反馈不断加码</text><text x="428" y="63" text-anchor="middle" font-size="12" fill="#4a453e">新旧路径短期落差越拉越大</text><text x="428" y="81" text-anchor="middle" font-size="11.5" fill="#7a7368">资源全被吸向熟手区</text><path d="M 538 54 L 588 54" stroke="#9e2a2b" stroke-width="1.8" marker-end="url(#m-red2)"/><rect x="596" y="16" width="210" height="76" rx="10" fill="#f9ebeb" stroke="#9e2a2b" stroke-width="1.6"/><text x="701" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#9e2a2b">陷入“能力陷阱”</text><text x="701" y="63" text-anchor="middle" font-size="12" fill="#4a453e">困在局部山头，错过新范式</text><text x="701" y="81" text-anchor="middle" font-size="11.5" fill="#9e2a2b">环境一变，整体被降维打击</text><rect x="14" y="112" width="245" height="66" rx="10" fill="#eaf3f2" stroke="#245c5a" stroke-width="1.6"/><text x="136" y="138" text-anchor="middle" font-size="13.5" font-weight="700" fill="#245c5a">探索新路（Exploration）</text><text x="136" y="159" text-anchor="middle" font-size="12" fill="#4a453e">前期慢、易踩坑 → 极易触发热炉效应</text><path d="M 259 145 L 310 145" stroke="#9e2a2b" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#m-red2)"/><rect x="318" y="112" width="488" height="66" rx="10" fill="#ffffff" stroke="#245c5a" stroke-width="1.6"/><text x="562" y="137" text-anchor="middle" font-size="13" font-weight="700" fill="#245c5a">破局双阀（靠机制而非靠情绪）</text><text x="562" y="160" text-anchor="middle" font-size="12" fill="#4a453e">① 探索免责预算（留 10%–15% 低成本试错）  +  ② 半开冷却探针（定期复测旧黑名单）</text><rect x="14" y="194" width="792" height="34" rx="8" fill="#245c5a"/><text x="410" y="216" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">健康系统 = 85% 稳健利用当下最优解 + 15% 带隔离边界的持续探索与定期复测</text></svg><div class="diagram-caption">图 2：探索与利用困境（March, 1991）与热炉效应叠加形成能力陷阱，破局靠“预算隔离 + 定期探针”</div></div>
+<div class="socratic-box">再反问自己一句：如果某项新能力或新方案前两次试用体验糟糕，你手里有没有一套提前定好的规则，能帮你分清“它本质上不行”还是“我还处在探索初期的上手阵痛期”？</div>
+<h3>三、破局之道：别指望靠“勇敢”，要靠机制强行打开采样窗</h3>
+<p>既然热炉效应和探索利用困境是<strong>采样结构本身</strong>长出来的副产品，光靠给自己灌鸡汤说“我要勇敢拥抱变化”基本没用。真正管用的做法，是把探索写成不靠情绪也能运转的机制：</p>
+<p>1. <strong>把“拉黑”改成“冷却期”</strong>：除了触碰底线的不可逆硬伤，不要给一次糟糕体验判无期徒刑。像分布式系统里的熔断器一样，隔一段时间放一小股低成本流量去“半开复测”，确认炉盖是不是早就凉了。</p>
+<p>2. <strong>给探索划出独立的“免责预算”</strong>：不要把新方案和跑了五年的成熟方案放在同一条短期 KPI 尺子上比速度。提前约定好每周 10%–15% 的时间或少量非核心任务专门用于探索，只要在预算内踩坑，算买到了信息，不算失败。</p>
+<p>吃一堑长一智没错，但高阶的智慧，是顺手多问一句：<strong>我避开的，到底是一只永远滚烫的铁锅，还是一只早已降温、里面藏着新机会的冷炉盖？</strong></p></article>
+  </section>
+
+  <section class="card" id="sec-2">
+    <div class="section-eyebrow">02 · Core Matrix</div>
+    <h2 class="section-title">一眼分清核心边界</h2>
+    <h3>理智止损 vs 热炉误杀（一眼分清该拉黑还是该复测）</h3><table class="clean-table"><thead><tr><th>判断维度</th><th>真正的理智止损（应该永久避开）</th><th>热炉效应误杀（应该定期复测）</th></tr></thead><tbody><tr><td>踩坑次数与样本</td><td>多次、不同场景稳定复现同一结构性硬伤</td><td>仅试过 1–2 次，碰巧撞上极端时机或环境噪音</td></tr>
+<tr><td>失败代价性质</td><td>不可逆灾难（触碰安全、法律、诚信或资金底线）</td><td>可承受的小成本试错（耗点时间、体验略差）</td></tr>
+<tr><td>对象是否会演化</td><td>底层机制长期不变（如明显骗局、违背物理规律）</td><td>会快速迭代（新模型、新框架、换季/换主厨、人的成长）</td></tr>
+<tr><td>正确应对动作</td><td><strong>硬红线永久封禁</strong>，不再浪费任何精力</td><td><strong>设冷却期 + 半开探针</strong>，隔一阵低成本重测一次</td></tr></tbody></table>
+  </section>
+
+  <section class="card" id="sec-3">
+    <div class="section-eyebrow">03 · Life &amp; Engineering Transfer</div>
+    <h2 class="section-title">人生方法论 × 工程实战双线映射</h2>
+    <h3>一、人生方法论</h3>
+    <div class="grid-2"><div class="mini-card ochre"><div class="mini-card-title">1. 给人生“黑名单”加上过期时间</div><p>年轻时一次公开演讲卡壳、一次跨界面试被拒，或者三年前试过某个副业亏了小钱，很容易让人顺手给自己贴上“我不行/这行没戏”的永久标签。下次想一棍子打死某件事时，先问自己：<strong>这是铁打的硬伤，还是我只碰过一次烫炉盖？</strong>把“永不碰”改成“半年后低成本再试一次”，机会空间立刻翻倍。</p></div>
+<div class="mini-card ochre"><div class="mini-card-title">2. 刻意留出 10%–15% 的“探索免责区”</div><p>人到职场中段最怕能力陷阱：老手艺太顺手、赚钱太稳，于是把 100% 时间都投在“利用”上，对新技术和新赛道嗤之以鼻。每月固定留出 10%–15% 的业余精力做低风险探索（读跨学科好书、做个小原型、聊不同圈子的人），明确把这笔投入记作<strong>“买信息”而非“求立刻回报”</strong>，就能稳稳跳出局部最优。</p></div></div>
+    <h3>二、工作与工程实战</h3>
+    <div class="grid-2"><div class="mini-card"><div class="mini-card-title">1. 网关熔断器的“半开探针”（ohmygw 与多模型路由）</div><p>为什么工程里的熔断器（Circuit Breaker）不能只有“开/关”两态，必须设计 <strong>Half-Open（半开状态）</strong>？因为如果上游模型节点某次抖动超时就被永久摘除，路由系统就触发了典型热炉效应——节点修好了也永远拿不到流量。在 <code>ohmygw</code> 或多模型调度里，保留定期小流量探针（或少量探索配额），既防雪崩，又不错过恢复正常甚至升级变强的新模型。</p></div>
+<div class="mini-card"><div class="mini-card-title">2. Agent 记忆沉淀与规则防僵化</div><p>多 Bot 体系里，把踩坑教训写进 <code>MEMORY.md</code> 或硬守卫非常有用，但也有暗礁：<strong>如果某次模型/工具失败只是临时网络或环境抖动，却立刻被写死成“永远禁用某方案”</strong>，整个研发流水线就会越跑越窄。工程上要把<strong>永久架构红线</strong>（不可逆安全/质量底线）和<strong>带日期的阶段性经验</strong>分开，每隔几周对旧结论做一次小样本复测，防止经验变成牢笼。</p></div></div>
+  </section>
+
+  <section class="card" id="sec-4">
+    <div class="section-eyebrow">04 · Active Recall</div>
+    <h2 class="section-title">防遗忘收口：触发器 + 自测</h2>
+    <h3>If-Then 实战触发器</h3>
+    <div class="trigger-item"><span class="trigger-tag">触发 1</span><div><strong>当你准备对一个新工具、新模型或新机会说“之前试过一次不行，别浪费时间了”时 →</strong> 立刻检查样本量与时效——如果只试过 1–2 次或已经过去半年以上，把它从“黑名单”移进“低成本复测池”。</div></div>
+<div class="trigger-item"><span class="trigger-tag">触发 2</span><div><strong>当你发现自己最近三个月全在用最顺手的老办法干活、零试错零磕绊时 →</strong> 拉响“能力陷阱”警报：马上切出 10%–15% 的免责探索配额，故意去碰一个短期略生疏但上限更高的新方向。</div></div>
+<div class="trigger-item"><span class="trigger-tag">触发 3</span><div><strong>当你给系统或 Agent 写降级/熔断/黑名单规则时 →</strong> 顺手补上一条“冷却时间 + 半开探针”退出条件，绝不让一次偶发异常变成无期徒刑。</div></div>
+    <h3>2 分钟主动回忆自测</h3>
+    <div class="quiz-card">
+      <div class="quiz-q">Q1：（判断）根据丹雷尔与马奇（2001）的热炉效应，如果我们对一个新选项的初印象判错了，**偶然高估**比**偶然低估**更难在后续经验中被纠正。对还是错？</div>
+      <button class="btn-toggle" onclick="toggleAns('a1', this)">揭晓答案</button>
+      <div class="quiz-ans" id="a1"><strong>错，正好相反！</strong>偶然高估会让你继续去尝试，新样本很快把真实水平暴露出来从而自动纠偏；而偶然低估会让你立刻避开、停止采样，再也拿不到翻盘证据，反而永久锁死。</div>
+    </div>
+<div class="quiz-card">
+      <div class="quiz-q">Q2：（单选）在 `ohmygw` 模型网关里，某上游渠道昨晚因临时抖动连续报错被熔断，工程师特意加了“冷却 60 秒后放 1 个探测请求验证是否恢复”的半开机制。这本质上是在对抗什么效应？ A. 信息级联  B. 热炉效应  C. 自动化偏见</div>
+      <button class="btn-toggle" onclick="toggleAns('a2', this)">揭晓答案</button>
+      <div class="quiz-ans" id="a2"><strong>B. 热炉效应。</strong>如果熔断后永远不再采样，即使上游炉盖早就凉了（故障恢复或升级变好），系统也会永久错失这条路线；半开探针就是用最小成本重新打开采样窗口。</div>
+    </div>
+<div class="quiz-card">
+      <div class="quiz-q">Q3：（一句话）马奇（1991）指出组织和个人天生会偏向“利用老办法”而非“探索新路子”，最核心的结构性原因是什么？</div>
+      <button class="btn-toggle" onclick="toggleAns('a3', this)">揭晓答案</button>
+      <div class="quiz-ans" id="a3"><strong>回报的快慢与确定性不对称</strong>：利用老办法见效快、确定性高，正反馈会不断强化；而探索新路子周期长、起手易磕绊，短期负反馈很容易让人过早放弃退回舒适区。</div>
+    </div>
+    <h3>参考来源（已联网核实）</h3><ol style="font-size:14px;color:var(--ink-soft);padding-left:20px;"><li><a href="https://doi.org/10.1287/orsc.2.1.71" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">James G. March (1991), Exploration and Exploitation in Organizational Learning, Organization Science, 2(1), 71–87</a></li>
+<li><a href="https://doi.org/10.1287/orsc.12.5.523.10092" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Jerker Denrell &amp; James G. March (2001), Adaptation as Information Restriction: The Hot Stove Effect, Organization Science, 12(5), 523–538</a></li>
+<li><a href="https://doi.org/10.1037/0022-3514.87.3.293" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Russell H. Fazio, J. Richard Eiser &amp; Natalie J. Shook (2004), Attitude Formation Through Exploration: Valence Asymmetries (BeanFest), JPSP, 87(3), 293–311</a></li></ol>
+  </section>
+
+  <footer>每日 ZPD 认知拓展 · Day 7｜为什么吃过一次亏就彻底拉黑，反而让你越学越保守？ ｜ Daily Reading Archive</footer>
+</main>
+
+<script>
+  function setSpeed(rate, btn) {
+    const audio = document.getElementById('podcast-audio');
+    if (audio) audio.playbackRate = rate;
+    btn.parentElement.querySelectorAll('.btn-toggle').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  function toggleHighlight() {
+    document.body.classList.toggle('highlight-on');
+    const on = document.body.classList.contains('highlight-on');
+    const btn = document.getElementById('btn-hl');
+    if (btn) { btn.textContent = on ? '金句高亮：开' : '金句高亮：关'; btn.classList.toggle('active', on); }
+  }
+  function toggleFootnotes() {
+    const el = document.getElementById('footnotes-block');
+    if (!el) return;
+    const hidden = el.style.display === 'none';
+    el.style.display = hidden ? 'block' : 'none';
+    const btn = document.getElementById('btn-fn');
+    if (btn) { btn.textContent = hidden ? '原注：展开' : '原注：收起'; btn.classList.toggle('active', !hidden); }
+  }
+  function toggleAns(id, btn) {
+    const el = document.getElementById(id);
+    const shown = el.classList.toggle('show');
+    btn.textContent = shown ? '收起答案' : '揭晓答案';
+    btn.classList.toggle('active', shown);
+  }
+</script>
+</body>
+</html>
