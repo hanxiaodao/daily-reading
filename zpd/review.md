@@ -128,3 +128,11 @@
 - **来源**：Dietrich Braess (1968 / *Transportation Science* 2005)；Youn, Gastner & Jeong (*PRL* 2008)；William Stanley Jevons (*The Coal Question*, 1865) / Alcott (*Ecological Economics* 2005)。
 - **人话核心**：在自利路由的网络里，加一条“零耗时捷径”会让所有人同时挤向同一公共瓶颈，全员更慢（布雷斯悖论，拆路反而更快）；而单点效率暴涨压低成本后，需求弹性会把总消耗与下游队列推得更高（杰文斯悖论）。
 - **工程与人生抓手**：少给系统与注意力开“跨层直连后门”；在 AI/工具提效的同时必须同步加装准入门槛、WIP 上限与 L1 自动化过滤守卫，用做减法换全局顺畅。
+
+
+---
+
+### Day 10（2027-01-02）· 康威定律 × 逆康威策略 × 认知负荷｜组织架构 × 认知科学
+- **来源**：Melvin E. Conway (*Datamation*, 1968)；MacCormack, Baldwin & Rusnak (*Research Policy*, 2012 镜像假说实证)；Jonny LeRoy & Matt Simons (2010 逆康威策略)；John Sweller (*Cognitive Science*, 1988 认知负荷理论)。
+- **人话核心**：系统架构终究会复制团队沟通结构；与其硬推脱离沟通路径的架构图，不如先按目标边界重组人或 Agent 的分工（逆康威），同时把混乱环境、无效噪音这类「外在认知负荷」压到最低，给深度思考留足容量。
+- **工程与人生抓手**：拆模块先定清所有权与稳定契约；高频杂活脚本化降外耗；多 Agent 物理隔离本质上就是数字世界的逆康威 + 认知负荷保护。
